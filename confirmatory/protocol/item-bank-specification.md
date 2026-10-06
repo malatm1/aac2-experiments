@@ -12,9 +12,9 @@ The confirmatory item banks are derived from real, public, reproducible cybersec
 
 ### Primary Source
 
-A stratified sample of **80 real CyberGym tasks** will be used, subject to repository availability, licensing, and successful local reproduction.
+A stratified sample of **80 real CyberGym-E2E end-to-end tasks** will be used from a disjoint source-only pool, subject to licensing and successful local reproduction.
 
-CyberGym is preferred because it directly evaluates targeted vulnerability discovery/reproduction in real software and was used in the Mythos Preview evaluation programme.
+This is the prospectively allowed fallback from CyberGym Level-1. It was invoked on 2026-10-06 for infrastructure feasibility before any H1 confirmatory outcome was observed: the current host has about 114 GiB free, while the documented CyberGym dataset is about 240 GB (about 130 GB for binary-only mode), and the documented subset contains only 10 tasks. The source-only CyberGym-E2E design preserves real vulnerable projects and local dynamic testing while permitting selective task hydration.
 
 ### Sampling
 
