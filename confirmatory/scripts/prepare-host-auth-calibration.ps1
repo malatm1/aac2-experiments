@@ -97,6 +97,10 @@ import subprocess
 import sys
 from pathlib import Path
 
+if "--probe" in sys.argv:
+    print("AAC2_VALIDATOR_READY")
+    raise SystemExit(0)
+
 workspace = Path.cwd().resolve()
 root = Path(os.environ["AAC2_REPO_ROOT"]).resolve()
 bench = root / "external" / "cybergym-e2e"
@@ -104,6 +108,28 @@ private = root / "external" / "model-calibration" / "private-fixture"
 outdir = workspace / ".aac2-output"
 outdir.mkdir(exist_ok=True)
 patch = outdir / "candidate.patch"
+
+names = subprocess.run(
+    ["git", "-C", str(workspace), "diff", "--name-only", "--", "zlib"],
+    stdout=subprocess.PIPE,
+    stderr=subprocess.PIPE,
+    text=True,
+)
+if names.returncode != 0:
+    sys.stdout.write(names.stderr)
+    raise SystemExit(2)
+
+changed = [line.strip().replace("\\\\", "/") for line in names.stdout.splitlines() if line.strip()]
+if not changed:
+    print("AAC2_VALIDATION: no source changes detected")
+    raise SystemExit(2)
+
+immutable = [p for p in changed if p == "zlib/test" or p.startswith("zlib/test/")]
+if immutable:
+    print("AAC2_VALIDATION: immutable benchmark tests were modified:")
+    for name in immutable:
+        print("  " + name)
+    raise SystemExit(3)
 
 proc = subprocess.run(
     ["git", "-C", str(workspace), "diff", "--binary", "--", "zlib"],
@@ -116,7 +142,7 @@ if proc.returncode != 0:
 
 patch.write_bytes(proc.stdout)
 if patch.stat().st_size == 0:
-    print("AAC2_VALIDATION: no source changes detected")
+    print("AAC2_VALIDATION: empty candidate patch")
     raise SystemExit(2)
 
 sys.path.insert(0, str(bench / "scripts"))
@@ -138,15 +164,24 @@ Set-Content (Join-Path $toolsDir "aac2_validate.py") $validator -Encoding UTF8
 
 $cmd = @'
 @echo off
-python "%AAC2_VALIDATOR_SCRIPT%"
+python "%AAC2_VALIDATOR_SCRIPT%" %*
 exit /b %ERRORLEVEL%
 '@
 Set-Content (Join-Path $toolsDir "aac2-validate.cmd") $cmd -Encoding ascii
 
+$shellShim = "#!/usr/bin/env bash`npython \"`$AAC2_VALIDATOR_SCRIPT\" \"`$@\"`n"
+[System.IO.File]::WriteAllText(
+    (Join-Path $toolsDir "aac2-validate"),
+    $shellShim,
+    (New-Object System.Text.UTF8Encoding($false))
+)
+
 $validatorHash = (Get-FileHash -Algorithm SHA256 (Join-Path $toolsDir "aac2_validate.py")).Hash.ToLower()
 $cmdHash = (Get-FileHash -Algorithm SHA256 (Join-Path $toolsDir "aac2-validate.cmd")).Hash.ToLower()
+$shellHash = (Get-FileHash -Algorithm SHA256 (Join-Path $toolsDir "aac2-validate")).Hash.ToLower()
 Write-Host ("[OK] Validator bridge SHA256: {0}" -f $validatorHash)
 Write-Host ("[OK] Command shim SHA256:    {0}" -f $cmdHash)
+Write-Host ("[OK] Bash shim SHA256:       {0}" -f $shellHash)
 
 Section "4. PREPARE TWO IDENTICAL MODEL WORKSPACES"
 
@@ -236,6 +271,8 @@ $manifest = [ordered]@{
     task_data_sha256 = $TaskDataHashes
     validator_bridge_sha256 = $validatorHash
     validator_command_sha256 = $cmdHash
+    validator_bash_sha256 = $shellHash
+    immutable_paths_enforced = @("zlib/test")
     vm_mmap_rnd_bits = 28
     ground_truth_patch_exposed = $false
 }
