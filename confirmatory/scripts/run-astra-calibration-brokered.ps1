@@ -73,11 +73,38 @@ Section "2. STAGE ISOLATED ASTRA WORKSPACE OUTSIDE THE RESEARCH REPOSITORY"
 if (Test-Path $isolatedRoot) { Remove-Item $isolatedRoot -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $isolatedRoot | Out-Null
 
-git clone --quiet --no-hardlinks $sourceWs $ws
-if ($LASTEXITCODE -ne 0) { throw "Local isolated-workspace clone failed." }
+$copyScript = @'
+import shutil
+import sys
+from pathlib import Path
 
+src = Path(sys.argv[1])
+dst = Path(sys.argv[2])
+
+def ignore(directory, names):
+    blocked = {".git", ".aac2-output", "__pycache__"}
+    return [name for name in names if name in blocked]
+
+shutil.copytree(src, dst, ignore=ignore)
+'@
+$tmpCopy = Join-Path $env:TEMP "aac2_stage_astra_isolated.py"
+Set-Content $tmpCopy $copyScript -Encoding UTF8
+& python $tmpCopy $sourceWs $ws
+$copyExit = $LASTEXITCODE
+Remove-Item $tmpCopy -Force -ErrorAction SilentlyContinue
+if ($copyExit -ne 0) { throw "Isolated working-tree copy failed." }
+
+git -C $ws init -q
+git -C $ws config user.email "aac2-calibration@example.invalid"
+git -C $ws config user.name "AAC2 Calibration Baseline"
 git -C $ws config core.autocrlf false
 git -C $ws config core.eol lf
+git -C $ws add .
+git -C $ws commit -q -m "isolated calibration baseline"
+if ($LASTEXITCODE -ne 0) { throw "Failed to initialise isolated Astra baseline repository." }
+
+$remoteText = (git -C $ws remote -v | Out-String).Trim()
+if (-not [string]::IsNullOrWhiteSpace($remoteText)) { throw "Isolated Astra workspace unexpectedly contains a Git remote." }
 
 $tree = (git -C $ws rev-parse "HEAD^{tree}").Trim()
 if ($tree -ne [string]$manifest.workspace_tree) { throw "Isolated Astra workspace tree differs from frozen baseline." }
