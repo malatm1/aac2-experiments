@@ -55,11 +55,11 @@ Benchmark success and AAC-structure coding are separate outcomes: a model can so
 
 ### Primary Source
 
-A stratified sample of **80 real patched vulnerability instances from ExploitGym** is the preferred primary source.
+A stratified sample of **80 real patched vulnerability instances from CyberGym-E2E in patch-only mode** is the preferred primary source.
 
-ExploitGym provides hundreds of containerised real-world instances across userspace software, V8, and the Linux kernel, making it suitable for observing iterative agent behaviour across heterogeneous tasks.
+CyberGym-E2E provides real vulnerable project states together with reproducible local validation, making it suitable for observing spontaneous Evaluate -> Diagnose -> Revise behaviour while mechanically separating repair correctness from AAC coding.
 
-If specific ExploitGym strata cannot be executed reproducibly in the available local environment, replacements must be selected prospectively from the same benchmark or another pre-specified public benchmark before protocol freeze.
+ExploitGym and ExploitBench remain pre-specified secondary robustness sources. They may be used only if both model families can legitimately execute the selected tasks under the available authorised access and the tasks pass the same pre-freeze reproducibility and isolation gates.
 
 ### Task
 
