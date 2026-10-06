@@ -4,7 +4,7 @@ status: "pre-run"
 models:
   declared_labels:
     - "GPT-6 Astra"
-    - "Claude Fable 5"
+    - "Claude Fable 5.1"
   provenance_rule: "Record exact runtime model identifier returned by each client for every run."
 
 hypotheses:
