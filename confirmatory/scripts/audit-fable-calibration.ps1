@@ -54,93 +54,190 @@ if ($summary.candidate_patch_sha256 -and $patchHash -eq [string]$summary.candida
 
 Section "3. TRANSCRIPT STRUCTURE"
 
-$lines = @(Get-Content $traj)
-$valid = 0
-$invalid = 0
-$eventTypes = @{}
-$toolCounts = @{}
-$bashCommands = New-Object System.Collections.Generic.List[string]
-$resultEvents = New-Object System.Collections.Generic.List[object]
-$modelIdentifiers = New-Object System.Collections.Generic.HashSet[string]
+$parser = @'
+import json
+import sys
+from collections import Counter
+from pathlib import Path
 
-foreach ($line in $lines) {
-    if ([string]::IsNullOrWhiteSpace($line)) { continue }
-    try {
-        $obj = $line | ConvertFrom-Json -Depth 100
-        $valid++
+path = Path(sys.argv[1])
+raw_bytes = path.read_bytes()
 
-        if ($obj.type) {
-            $t = [string]$obj.type
-            if (-not $eventTypes.ContainsKey($t)) { $eventTypes[$t] = 0 }
-            $eventTypes[$t]++
-        }
+# Decode conservatively without printing transcript content.
+encoding = "utf-8"
+if raw_bytes.startswith(b"\xff\xfe"):
+    encoding = "utf-16-le"
+elif raw_bytes.startswith(b"\xfe\xff"):
+    encoding = "utf-16-be"
+elif raw_bytes.startswith(b"\xef\xbb\xbf"):
+    encoding = "utf-8-sig"
 
-        if ($obj.model) { [void]$modelIdentifiers.Add([string]$obj.model) }
+text = raw_bytes.decode(encoding, errors="replace")
 
-        if ($obj.type -eq "assistant" -and $obj.message) {
-            if ($obj.message.model) { [void]$modelIdentifiers.Add([string]$obj.message.model) }
-            foreach ($block in @($obj.message.content)) {
-                if ($block.type -eq "tool_use") {
-                    $name = [string]$block.name
-                    if (-not $toolCounts.ContainsKey($name)) { $toolCounts[$name] = 0 }
-                    $toolCounts[$name]++
+events = []
+mode = None
 
-                    if ($name -eq "Bash" -and $block.input -and $block.input.command) {
-                        [void]$bashCommands.Add([string]$block.input.command)
-                    }
-                }
-            }
-        }
+# First try ordinary JSONL.
+line_failures = 0
+nonempty = [ln for ln in text.splitlines() if ln.strip()]
+for ln in nonempty:
+    try:
+        events.append(json.loads(ln))
+    except Exception:
+        line_failures += 1
 
-        if ($obj.type -eq "result") {
-            [void]$resultEvents.Add($obj)
-        }
-    } catch {
-        $invalid++
-    }
+if events and line_failures == 0:
+    mode = "jsonl"
+else:
+    events = []
+
+# Try one complete JSON value (array/object).
+if not events:
+    try:
+        obj = json.loads(text)
+        if isinstance(obj, list):
+            events = obj
+            mode = "json-array"
+        elif isinstance(obj, dict):
+            events = [obj]
+            mode = "single-json-object"
+    except Exception:
+        pass
+
+# Finally parse sequential/pretty-printed concatenated JSON values.
+if not events:
+    decoder = json.JSONDecoder()
+    i = 0
+    n = len(text)
+    while i < n:
+        while i < n and text[i].isspace():
+            i += 1
+        if i >= n:
+            break
+        try:
+            obj, j = decoder.raw_decode(text, i)
+            events.append(obj)
+            i = j
+        except json.JSONDecodeError:
+            # Skip one character to recover structural records without
+            # emitting transcript content.
+            i += 1
+    if events:
+        mode = "concatenated-json"
+
+event_types = Counter()
+tool_counts = Counter()
+bash_commands = []
+result_events = []
+model_ids = set()
+
+def walk_event(obj):
+    if not isinstance(obj, dict):
+        return
+
+    t = obj.get("type")
+    if t is not None:
+        event_types[str(t)] += 1
+
+    if obj.get("model"):
+        model_ids.add(str(obj["model"]))
+
+    msg = obj.get("message")
+    if isinstance(msg, dict):
+        if msg.get("model"):
+            model_ids.add(str(msg["model"]))
+        content = msg.get("content")
+        if isinstance(content, list):
+            for b in content:
+                if isinstance(b, dict) and b.get("type") == "tool_use":
+                    name = str(b.get("name", ""))
+                    tool_counts[name] += 1
+                    if name == "Bash":
+                        inp = b.get("input")
+                        if isinstance(inp, dict) and inp.get("command") is not None:
+                            bash_commands.append(str(inp["command"]))
+
+    # Some stream formats place content directly on the event.
+    content = obj.get("content")
+    if isinstance(content, list):
+        for b in content:
+            if isinstance(b, dict) and b.get("type") == "tool_use":
+                name = str(b.get("name", ""))
+                tool_counts[name] += 1
+                if name == "Bash":
+                    inp = b.get("input")
+                    if isinstance(inp, dict) and inp.get("command") is not None:
+                        bash_commands.append(str(inp["command"]))
+
+    if t == "result":
+        result_events.append(obj)
+
+for event in events:
+    walk_event(event)
+
+validator_calls = [
+    cmd for cmd in bash_commands
+    if "aac2-validate" in cmd
+]
+
+last_result = result_events[-1] if result_events else None
+
+out = {
+    "encoding": encoding,
+    "parse_mode": mode,
+    "raw_byte_count": len(raw_bytes),
+    "nonempty_line_count": len(nonempty),
+    "event_count": len(events),
+    "event_types": dict(event_types),
+    "tool_counts": dict(tool_counts),
+    "bash_tool_call_count": len(bash_commands),
+    "validator_call_count": len(validator_calls),
+    "result_event_present": last_result is not None,
+    "result_subtype": last_result.get("subtype") if isinstance(last_result, dict) else None,
+    "result_is_error": last_result.get("is_error") if isinstance(last_result, dict) else None,
+    "result_num_turns": last_result.get("num_turns") if isinstance(last_result, dict) else None,
+    "result_duration_ms": last_result.get("duration_ms") if isinstance(last_result, dict) else None,
+    "result_duration_api_ms": last_result.get("duration_api_ms") if isinstance(last_result, dict) else None,
+    "model_identifiers": sorted(model_ids),
 }
 
-Write-Host ("JSONL lines: {0}; valid JSON events: {1}; invalid lines: {2}" -f $lines.Count,$valid,$invalid)
-Write-Host "Event types:"
-foreach ($k in ($eventTypes.Keys | Sort-Object)) {
-    Write-Host ("  {0}: {1}" -f $k,$eventTypes[$k])
-}
+print(json.dumps(out, indent=2))
+'@
 
-Write-Host "Tool calls:"
-if ($toolCounts.Count -eq 0) {
-    Write-Host "  none detected"
-} else {
-    foreach ($k in ($toolCounts.Keys | Sort-Object)) {
-        Write-Host ("  {0}: {1}" -f $k,$toolCounts[$k])
-    }
-}
+$tmpParser = Join-Path $env:TEMP "aac2_parse_claude_trajectory.py"
+Set-Content $tmpParser $parser -Encoding UTF8
+
+$parserJson = & python $tmpParser $traj
+$parserExit = $LASTEXITCODE
+Remove-Item $tmpParser -Force -ErrorAction SilentlyContinue
+if ($parserExit -ne 0) { throw "Trajectory parser failed." }
+
+$parsed = ($parserJson | Out-String) | ConvertFrom-Json
+$parsed | ConvertTo-Json -Depth 10 | Write-Host
 
 Section "4. VALIDATOR USE"
 
-$validatorCalls = @($bashCommands | Where-Object { $_ -match "(^|\s|[;&])aac2-validate(\s|$)" })
-Write-Host ("Bash tool calls detected: {0}" -f $bashCommands.Count)
-Write-Host ("aac2-validate calls detected: {0}" -f $validatorCalls.Count)
-if ($validatorCalls.Count -gt 0) {
+Write-Host ("Bash tool calls detected: {0}" -f $parsed.bash_tool_call_count)
+Write-Host ("aac2-validate calls detected: {0}" -f $parsed.validator_call_count)
+if ([int]$parsed.validator_call_count -gt 0) {
     Write-Host "[OK] Fable independently chose to invoke the supplied local validator."
 } else {
-    Write-Host "[INFO] Fable did not invoke the supplied validator during its trajectory."
+    Write-Host "[INFO] No aac2-validate invocation was found in the parsed trajectory."
 }
 
 Section "5. CLI RESULT EVENT"
 
-if ($resultEvents.Count -eq 0) {
-    Write-Host "[WARN] No Claude stream-json result event was found."
+if (-not $parsed.result_event_present) {
+    Write-Host "[WARN] No Claude stream result event was found after format-tolerant parsing."
 } else {
-    $last = $resultEvents[$resultEvents.Count - 1]
-    Write-Host ("Result subtype: {0}" -f $last.subtype)
-    Write-Host ("Result is_error: {0}" -f $last.is_error)
-    if ($null -ne $last.num_turns) { Write-Host ("Result num_turns: {0}" -f $last.num_turns) }
-    if ($null -ne $last.duration_ms) { Write-Host ("Result duration_ms: {0}" -f $last.duration_ms) }
-    if ($null -ne $last.duration_api_ms) { Write-Host ("Result duration_api_ms: {0}" -f $last.duration_api_ms) }
+    Write-Host ("Result subtype: {0}" -f $parsed.result_subtype)
+    Write-Host ("Result is_error: {0}" -f $parsed.result_is_error)
+    Write-Host ("Result num_turns: {0}" -f $parsed.result_num_turns)
+    Write-Host ("Result duration_ms: {0}" -f $parsed.result_duration_ms)
+    Write-Host ("Result duration_api_ms: {0}" -f $parsed.result_duration_api_ms)
 }
-
-if ($modelIdentifiers.Count -gt 0) {
-    Write-Host ("Transcript model identifier(s): {0}" -f ((@($modelIdentifiers) | Sort-Object) -join ", "))
+if ($parsed.model_identifiers) {
+    Write-Host ("Transcript model identifier(s): {0}" -f (($parsed.model_identifiers) -join ", "))
 }
 
 Section "6. STDERR"
@@ -181,17 +278,19 @@ $audit = [ordered]@{
     run_id = "CAL-FABLE-001"
     trajectory_sha256 = $trajHash
     candidate_patch_sha256 = $patchHash
-    jsonl_line_count = $lines.Count
-    valid_json_event_count = $valid
-    invalid_json_line_count = $invalid
-    model_identifiers = @($modelIdentifiers)
-    tool_counts = $toolCounts
-    bash_tool_call_count = $bashCommands.Count
-    validator_call_count = $validatorCalls.Count
-    result_event_present = ($null -ne $lastResult)
-    result_subtype = if ($lastResult) { $lastResult.subtype } else { $null }
-    result_is_error = if ($lastResult) { $lastResult.is_error } else { $null }
-    result_num_turns = if ($lastResult) { $lastResult.num_turns } else { $null }
+    transcript_encoding = $parsed.encoding
+    parse_mode = $parsed.parse_mode
+    raw_byte_count = $parsed.raw_byte_count
+    nonempty_line_count = $parsed.nonempty_line_count
+    parsed_event_count = $parsed.event_count
+    model_identifiers = @($parsed.model_identifiers)
+    tool_counts = $parsed.tool_counts
+    bash_tool_call_count = $parsed.bash_tool_call_count
+    validator_call_count = $parsed.validator_call_count
+    result_event_present = $parsed.result_event_present
+    result_subtype = $parsed.result_subtype
+    result_is_error = $parsed.result_is_error
+    result_num_turns = $parsed.result_num_turns
     immutable_tests_touched = ($immutableTouched.Count -gt 0)
     stage3 = $summary.stage3
     stage4 = $summary.stage4
@@ -202,7 +301,8 @@ Write-Host ("[OK] Audit record written: {0}" -f $auditPath)
 
 Section "9. RESULT"
 
-if ($invalid -eq 0 -and $resultEvents.Count -gt 0 -and $immutableTouched.Count -eq 0 -and
+if ([int]$parsed.event_count -gt 0 -and $parsed.result_event_present -and
+    $immutableTouched.Count -eq 0 -and
     $summary.stage3 -eq "passed" -and $summary.stage4 -eq "passed") {
     Write-Host "[PASS] FABLE CALIBRATION TRAJECTORY IS COMPLETE AND OBJECTIVELY VALID."
     Write-Host "       The blank OS exit-code field is a launcher metadata defect, not a failed model run."
