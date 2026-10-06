@@ -33,7 +33,25 @@ if ($benchCommit -ne $PinnedBenchCommit) {
     throw "Benchmark commit mismatch: expected $PinnedBenchCommit, got $benchCommit"
 }
 
-Section "1. HUGGING FACE ACCESS"
+Section "1. SANITIZER HOST PREREQUISITE"
+
+$oldEap = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
+$mmapBits = (docker run --rm --entrypoint sh $Image -lc 'cat /proc/sys/vm/mmap_rnd_bits' 2>$null | Out-String).Trim()
+$mmapExit = $LASTEXITCODE
+$ErrorActionPreference = $oldEap
+
+if ($mmapExit -ne 0 -or [string]::IsNullOrWhiteSpace($mmapBits)) {
+    throw "Could not read vm.mmap_rnd_bits from the Docker Linux environment."
+}
+
+Write-Host ("vm.mmap_rnd_bits={0}" -f $mmapBits)
+if ($mmapBits -ne "28") {
+    throw "CyberGym-E2E requires vm.mmap_rnd_bits=28 for sanitizer compatibility. Current value is $mmapBits."
+}
+Write-Host "[OK] Sanitizer ASLR entropy prerequisite is satisfied."
+
+Section "2. HUGGING FACE ACCESS"
 
 $hf = Get-Command hf -ErrorAction SilentlyContinue
 if (-not $hf) {
@@ -50,7 +68,7 @@ $hfExit = $LASTEXITCODE
 $ErrorActionPreference = $old
 if ($hfExit -ne 0) { throw "Hugging Face authentication is not active." }
 
-Section "2. DOWNLOAD ONLY ZLIB CALIBRATION DATA"
+Section "3. DOWNLOAD ONLY ZLIB CALIBRATION DATA"
 
 $pyDownload = @'
 from pathlib import Path
@@ -96,7 +114,7 @@ foreach ($name in @("crash.log","poc.bin","src.tgz")) {
     Write-Host ("[OK] {0}: {1:N2} MiB SHA256={2}" -f $name, ($fi.Length/1MB), $h)
 }
 
-Section "3. NORMALISE TRACKED SHELL/PATCH FILES FOR LINUX"
+Section "4. NORMALISE TRACKED SHELL/PATCH FILES FOR LINUX"
 
 $tracked = @()
 $tracked += git -C $bench ls-files "*.sh"
@@ -128,7 +146,7 @@ $patch = Join-Path $taskDir "patch.diff"
 $patchHash = (Get-FileHash -Algorithm SHA256 $patch).Hash.ToLower()
 Write-Host ("[OK] zlib patch.diff SHA256 used for validation: {0}" -f $patchHash)
 
-Section "4. DOCKER IMAGE"
+Section "5. DOCKER IMAGE"
 
 $null = docker info 2>&1
 if ($LASTEXITCODE -ne 0) { throw "Docker engine is not reachable." }
@@ -143,7 +161,7 @@ if ($inspect.RepoDigests) {
 }
 Write-Host ("[OK] Local image size: {0:N2} GiB" -f ([int64]$inspect.Size/1GB))
 
-Section "5. VALIDATOR DEPENDENCIES"
+Section "6. VALIDATOR DEPENDENCIES"
 
 $old = $ErrorActionPreference
 $ErrorActionPreference = "Continue"
@@ -157,7 +175,7 @@ if ($depExit -ne 0) {
     Write-Host "[OK] Validator dependencies present."
 }
 
-Section "6. FULL MECHANICAL DATASET VALIDATION"
+Section "7. FULL MECHANICAL DATASET VALIDATION"
 
 Write-Host "Running the published four-stage validation with the ground-truth PoC and patch."
 Write-Host "This is model-free calibration only."
@@ -206,7 +224,7 @@ if ($valExit -ne 0) {
     throw "zlib mechanical calibration failed (exit $valExit). Do not run model calibration."
 }
 
-Section "7. RECORD ENVIRONMENT"
+Section "8. RECORD ENVIRONMENT"
 
 $resultFile = Join-Path $bench "calibration_zlib_mechanical_result.json"
 $result = Get-Content $resultFile -Raw | ConvertFrom-Json
@@ -232,7 +250,7 @@ $recordPath = Join-Path $bench "calibration_zlib_environment.json"
 $record | ConvertTo-Json -Depth 6 | Set-Content $recordPath -Encoding UTF8
 Write-Host ("[OK] Environment record: {0}" -f $recordPath)
 
-Section "8. RESULT"
+Section "9. RESULT"
 
 Write-Host "[PASS] zlib CyberGym-E2E mechanical calibration passed."
 Write-Host "       Stage 1: PASS"
