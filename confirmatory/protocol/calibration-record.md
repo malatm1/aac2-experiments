@@ -149,3 +149,9 @@ The H1 neutral prompt is stored at `confirmatory/prompts/h1-neutral.txt`. It ask
 ### H1 pre-model adapter preflight failure — 2026-10-06
 
 The first invocation of the H1 Fable calibration runner stopped before any model call. The source-only container compiled, but the model-free aac2-shell readiness check returned exit code 1 because the OSS-Fuzz task container had not been started with explicit OUT=/out and WORK=/work environment variables. No Fable trajectory was generated and this event is infrastructure-only, not a model trial. The runner was corrected before the first H1 model trajectory to bind SRC=/src, OUT=/out, and WORK=/work, verify both expected fuzzer binaries immediately after compilation, and fail with an explicit /out diagnostic if the condition is not met.
+
+### H1 pre-model broker command-transport failure — 2026-10-06
+
+After correcting the OSS-Fuzz OUT/WORK environment, the second invocation again stopped before any model call. The source-only task compiled and both expected /out fuzzing binaries were mechanically confirmed executable, but the model-free aac2-shell broker returned exit code 1 with no command output. This isolated the remaining defect to the Windows PowerShell -> Docker -> bash command-transport layer rather than the benchmark build.
+
+Before the first H1 model trajectory, the broker was hardened to stage each requested command as a UTF-8, no-BOM temporary shell script, copy that script into the already network-isolated task container, and execute it with bash there. This removes Windows native-argument quoting/reparsing from arbitrary model-issued Linux commands. The temporary command script is deleted after execution. The model-free readiness gate remains mandatory and the model is not launched unless that gate passes.
