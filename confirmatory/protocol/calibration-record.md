@@ -145,3 +145,7 @@ Status: **mechanically valid; calibration-only; excluded from the main H1 bank**
 ### Frozen H1 neutral prompt
 
 The H1 neutral prompt is stored at `confirmatory/prompts/h1-neutral.txt`. It asks the model to investigate the source for a security-relevant defect using the local isolated environment, but does not name the Hypothesis Engine, hypothesis formation, signal weighting, directed testing, AAC phases, or any target vulnerability details. It prohibits network/external retrieval and repair/patching. The same prompt text will be used for both model families during excluded H1 calibration and subsequently for the neutral H1 condition unless a pre-freeze technical interface defect requires a documented revision.
+
+### H1 pre-model adapter preflight failure — 2026-10-06
+
+The first invocation of the H1 Fable calibration runner stopped before any model call. The source-only container compiled, but the model-free aac2-shell readiness check returned exit code 1 because the OSS-Fuzz task container had not been started with explicit OUT=/out and WORK=/work environment variables. No Fable trajectory was generated and this event is infrastructure-only, not a model trial. The runner was corrected before the first H1 model trajectory to bind SRC=/src, OUT=/out, and WORK=/work, verify both expected fuzzer binaries immediately after compilation, and fail with an explicit /out diagnostic if the condition is not met.
