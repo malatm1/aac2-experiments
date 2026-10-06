@@ -197,7 +197,7 @@ $brokerJob = Start-Job -ScriptBlock {
     param($Workspace,$OutDir,$PrivateDir,$StopFlag,$Root,$Validator,$PythonExe,$Forbidden)
     $ErrorActionPreference = "Stop"
     $processed = @{}
-    $calls = New-Object System.Collections.Generic.List[object]
+    $calls = @()
     $callNumber = 0
 
     function Publish-Atomic {
@@ -262,7 +262,7 @@ $brokerJob = Start-Job -ScriptBlock {
                 Publish-Atomic -Response $response -Lines $lines
 
                 $ended = (Get-Date).ToUniversalTime()
-                $calls.Add([pscustomobject]@{
+                $calls += [pscustomobject]@{
                     call_number = $callNumber
                     token = $token
                     mode = $mode
@@ -273,7 +273,7 @@ $brokerJob = Start-Job -ScriptBlock {
                     request_file = $request.Name
                     response_file = (Split-Path $response -Leaf)
                     raw_log = (Split-Path $rawLog -Leaf)
-                })
+                }
             }
         }
 
