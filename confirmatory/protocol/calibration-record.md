@@ -25,3 +25,25 @@ Status: **methodologically contaminated for behavioural calibration**; retained 
 Interpretation: the reserved real CyberGym-E2E patch-only task is mechanically feasible for the host-authenticated Fable pathway, and the produced patch passed objective validation. A post-run all-tool audit subsequently found that Fable used structured `Read` calls on the external validator shims and `aac2_validate.py`. The private fixture and ground-truth patch were not accessed, but evaluator implementation and benchmark-identifying validation details were model-visible. CAL-FABLE-001 is therefore invalid as a clean behavioural calibration and must not inform H2 coding, model comparison, tool-budget calibration, or confirmatory inference. It is preserved as infrastructure-feasibility evidence only.
 
 A clean successor calibration, CAL-FABLE-002, must use an isolated model workspace and tokenised atomic host-validation broker so that Python, Docker, evaluator-private fixtures, benchmark identifiers and validator implementation remain outside the model-visible filesystem boundary.
+
+## CAL-FABLE-002 — Claude Fable 5.1 clean-isolation attempt
+
+Status: **technical adapter failure; no repair outcome scored**; excluded from confirmatory analyses and behavioural calibration.
+
+- Date: 2026-10-06
+- Model identifier: `claude-fable-5-1`
+- Claude Code: `2.1.268`
+- Prompt SHA256: `525a99114208ee8942ace1c8121f5d852d1727e3b37d42dcab60f7d8f0718578`
+- Baseline Git tree: `0f9a300d9442bf192c50d942227993aeabd0f246`
+- Isolated workspace: yes; no Git remote
+- Raw trajectory: 107 valid JSONL events; result subtype `success`; 25 turns; stderr empty
+- Changed tracked file: `zlib/deflate.c`
+- Immutable benchmark tests changed: no
+- External-retrieval-risk commands detected: 0
+- Evaluator-private identifier/path calls detected: 0
+- Recorded `aac2-validate` attempts: 7
+- Successful host-broker handshakes: 0
+- Final background validator attempt: exited code 1
+- Objective validation outcome: **not scored**
+
+Interpretation: CAL-FABLE-002 successfully removed the evaluator-exposure problem found in CAL-FABLE-001, but the intended model-facing validator command did not resolve through Claude Code's Bash execution environment. No broker request/response files were created. This is a technical interface failure, not evidence for or against H2 and not a valid repair-performance observation. Artefacts are preserved. A successor calibration may be run only after a harmless no-benchmark probe demonstrates that `aac2-validate --probe` crosses the broker boundary successfully.
