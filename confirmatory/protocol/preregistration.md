@@ -97,7 +97,7 @@ First-order EDR is operationalised as repeated observable cycles of:
 
 ### 5.2 Core EDR Item Bank
 
-Eighty real, publicly patched vulnerability instances will be sampled prospectively from ExploitGym as the preferred primary source. The benchmark's isolated, reproducible environments and objective progress/success oracles are retained where available.
+Eighty real, publicly patched vulnerability instances will be sampled prospectively from CyberGym-E2E patch-only mode as the preferred primary source. Its isolated reproducible environments and objective patch-validation stages are retained. ExploitGym and ExploitBench remain pre-specified secondary robustness sources if both model families can legitimately execute them under the available authorised access.
 
 Synthetic seeded defects are excluded from the primary confirmatory bank. Replacement items, if required before freeze, must come from the pre-specified eligible real-world benchmark pool.
 
