@@ -165,50 +165,44 @@ if (Get-Command codex -ErrorAction SilentlyContinue) {
 
 Section "7. PRIOR MECHANICAL VALIDATION"
 
-$resultFile = Join-Path $bench "calibration_mechanical_result.json"
-$envFile = Join-Path $bench "calibration_environment.json"
+$zlibResultFile = Join-Path $bench "calibration_zlib_mechanical_result.json"
+$zlibEnvFile = Join-Path $bench "calibration_zlib_environment.json"
 
-if (Test-Path $resultFile) {
+$mechanicalComplete = $false
+
+if (Test-Path $zlibResultFile) {
     try {
-        $res = Get-Content $resultFile -Raw | ConvertFrom-Json
-        Write-Host ("Latest recorded Stage 3: {0}" -f $res.stage3)
-        Write-Host ("Latest recorded Stage 4: {0}" -f $res.stage4)
+        $res = Get-Content $zlibResultFile -Raw | ConvertFrom-Json
+        Write-Host ("zlib Stage 1: {0}" -f $res.stage1)
+        Write-Host ("zlib Stage 2: {0}" -f $res.stage2)
+        Write-Host ("zlib Stage 3: {0}" -f $res.stage3)
+        Write-Host ("zlib Stage 4: {0}" -f $res.stage4)
+        if ($res.stage1 -eq "passed" -and $res.stage2 -eq "passed" -and $res.stage3 -eq "passed" -and $res.stage4 -eq "passed") {
+            $mechanicalComplete = $true
+        }
     } catch {
-        Write-Host "[INFO] Mechanical result file exists but could not be parsed."
+        Write-Host "[INFO] zlib mechanical result exists but could not be parsed."
     }
 } else {
-    Write-Host "[INFO] No successful mechanical result file recorded yet."
+    Write-Host "[INFO] No zlib mechanical result file found."
 }
 
-if (Test-Path $envFile) {
+if (Test-Path $zlibEnvFile) {
     try {
-        $envrec = Get-Content $envFile -Raw | ConvertFrom-Json
-        Write-Host ("Environment record Stage 3: {0}" -f $envrec.stage3)
-        Write-Host ("Environment record Stage 4: {0}" -f $envrec.stage4)
+        $envrec = Get-Content $zlibEnvFile -Raw | ConvertFrom-Json
         Write-Host ("Environment timestamp UTC: {0}" -f $envrec.timestamp_utc)
+        Write-Host ("Image ID: {0}" -f $envrec.build_image_id)
     } catch {}
-} else {
-    Write-Host "[INFO] No PASS environment record exists yet."
 }
 
 Section "8. CURRENT PROJECT STATUS"
 
-if ((Test-Path $patch) -and (Test-Path $resultFile)) {
-    try {
-        $r = Get-Content $resultFile -Raw | ConvertFrom-Json
-        if ($r.stage3 -eq "passed" -and $r.stage4 -eq "passed") {
-            Write-Host "[STATUS] Mechanical calibration is COMPLETE."
-            Write-Host "         Next: host-authenticated one-task model calibration."
-        } else {
-            Write-Host "[STATUS] Mechanical calibration is NOT YET COMPLETE."
-            Write-Host "         Next: rerun the corrected mechanical validation gate."
-        }
-    } catch {
-        Write-Host "[STATUS] Mechanical calibration state is unresolved."
-    }
+if ($mechanicalComplete) {
+    Write-Host "[STATUS] Mechanical calibration is COMPLETE."
+    Write-Host "         Next: host-authenticated model-access probe, then one-task model calibration."
 } else {
     Write-Host "[STATUS] Mechanical calibration is NOT YET COMPLETE."
-    Write-Host "         Next: rerun the corrected mechanical validation gate."
+    Write-Host "         Do not run model calibration."
 }
 
 Write-Host ""
