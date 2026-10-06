@@ -46,6 +46,7 @@ Write-Host ("Workspace write marker valid: " + [string]$markerOk)
 Section "2. STDERR POLICY CHECK"
 
 $stderrText = Get-Content $stderr -Raw
+if ($null -eq $stderrText) { $stderrText = "" }
 $blockedByPolicy = $stderrText.Contains("blocked by policy")
 Write-Host ("Blocked-by-policy observed: " + [string]$blockedByPolicy)
 
