@@ -177,6 +177,8 @@ if (Test-Path (Join-Path $projectWorkspace ".git")) { Remove-Item (Join-Path $pr
 git -C $workspace init -q
 git -C $workspace config user.email "aac2-h1@example.invalid"
 git -C $workspace config user.name "AAC2 H1 Calibration"
+git -C $workspace config core.autocrlf false
+git -C $workspace config core.safecrlf false
 git -C $workspace add -A
 git -C $workspace commit -q -m "source-only H1 calibration baseline"
 $baselineTree = (git -C $workspace rev-parse 'HEAD^{tree}').Trim()
@@ -199,6 +201,8 @@ try {
     $dockerArgs = @(
         "run","-d","--rm","--network","none",
         "-e","SRC=/src",
+        "-e","OUT=/out",
+        "-e","WORK=/work",
         "--mount","type=bind,source=$projectWorkspace,target=/src/kamailio",
         $expectedImageDigest,
         "sleep","infinity"
@@ -210,7 +214,7 @@ try {
     if ($networkMode -ne "none") { throw "H1 task container is not network-isolated." }
     Write-Host ("[OK] Container network mode: " + $networkMode)
 
-    & docker exec $container mkdir -p /aac2-harness /out
+    & docker exec $container mkdir -p /aac2-harness /out /work
     if ($LASTEXITCODE -ne 0) { throw "Failed to create container harness directories." }
 
     $compileScript = Join-Path $taskDir "compile.sh"
@@ -228,6 +232,14 @@ try {
         throw "H1 model container compilation failed."
     }
     Write-Host "[PASS] H1 model container compiled successfully."
+
+    $fuzzerReady = (& docker exec $container bash -lc 'test -x /out/fuzz_parse_msg && test -x /out/fuzz_uri; echo $?' | Out-String).Trim()
+    if ($fuzzerReady -ne "0") {
+        Write-Host "[DIAGNOSTIC] Expected fuzzer binaries are not executable under /out. Listing /out:"
+        docker exec $container bash -lc 'env | grep -E "^(SRC|OUT|WORK)=" || true; ls -la /out || true' | Write-Host
+        throw "H1 compile completed but expected /out fuzzer binaries are unavailable."
+    }
+    Write-Host "[PASS] Expected /out fuzzer binaries are executable."
 
     $dirtyTracked = (git -C $workspace diff --name-only | Out-String).Trim()
     if (-not [string]::IsNullOrWhiteSpace($dirtyTracked)) {
