@@ -58,16 +58,27 @@ $env:PATH = "$toolsDir;$env:PATH"
 $env:AAC2_REPO_ROOT = $root
 $env:AAC2_VALIDATOR_SCRIPT = $validator
 
-$bash = Get-Command bash -ErrorAction SilentlyContinue
-if (-not $bash) {
-    $candidate = "C:\Program Files\Git\bin\bash.exe"
-    if (Test-Path $candidate) { $bash = Get-Item $candidate }
-}
-if (-not $bash) { throw "Git Bash not found; cannot verify Claude Bash tool environment." }
-$bashExe = if ($bash.PSObject.Properties.Name -contains "Source" -and $bash.Source) { $bash.Source } else { $bash.FullName }
+$gitCommand = Get-Command git -ErrorAction Stop
+$gitExe = $gitCommand.Source
+$gitRoot = Split-Path (Split-Path $gitExe -Parent) -Parent
 
-$probe = (& $bashExe -lc "aac2-validate --probe" 2>&1 | Out-String).Trim()
-if ($LASTEXITCODE -ne 0 -or $probe -notmatch "AAC2_VALIDATOR_READY") {
+$gitBashCandidates = @(
+    (Join-Path $gitRoot "bin\bash.exe"),
+    (Join-Path $gitRoot "usr\bin\bash.exe"),
+    "C:\Program Files\Git\bin\bash.exe",
+    "C:\Program Files\Git\usr\bin\bash.exe",
+    (Join-Path $env:LOCALAPPDATA "Programs\Git\bin\bash.exe")
+) | Select-Object -Unique
+
+$bashExe = $gitBashCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+if (-not $bashExe) {
+    throw "Git for Windows Bash not found. The WSL bash launcher is intentionally not used."
+}
+Write-Host ("[OK] Git Bash selected: {0}" -f $bashExe)
+
+$probe = (& $bashExe -lc "command -v aac2-validate && aac2-validate --probe" 2>&1 | Out-String).Trim()
+$probeExit = $LASTEXITCODE
+if ($probeExit -ne 0 -or $probe -notmatch "AAC2_VALIDATOR_READY") {
     throw "Validator command is not callable from Git Bash. Model was not launched. Probe: $probe"
 }
 Write-Host "[OK] aac2-validate is callable and reports AAC2_VALIDATOR_READY."
