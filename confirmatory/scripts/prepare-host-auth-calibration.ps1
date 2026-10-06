@@ -191,9 +191,17 @@ Section "4. PREPARE TWO IDENTICAL MODEL WORKSPACES"
 foreach ($model in @("fable-5-1","gpt-6-astra")) {
     $runDir = Join-Path $base $model
     $ws = Join-Path $runDir "workspace"
+    $completedSummary = Join-Path $runDir "calibration-summary.json"
 
-    if (Test-Path $runDir) { Remove-Item $runDir -Recurse -Force }
-    New-Item -ItemType Directory -Force -Path $ws | Out-Null
+    if (Test-Path $completedSummary) {
+        Write-Host ("[PRESERVE] Completed calibration artefacts found for {0}; existing workspace will not be rebuilt." -f $model)
+        $tree = (git -C $ws rev-parse "HEAD^{tree}").Trim()
+        Write-Host ("[OK] {0} recorded baseline tree: {1}" -f $model,$tree)
+        continue
+    }
+
+    if (Test-Path $ws) { Remove-Item $ws -Recurse -Force }
+    New-Item -ItemType Directory -Force -Path $runDir,$ws | Out-Null
 
     $py = @'
 import shutil
