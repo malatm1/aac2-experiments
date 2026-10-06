@@ -52,9 +52,9 @@ The Hypothesis Engine is operationalised as an observable sequence containing:
 
 ### 4.2 Item Bank
 
-Eighty real, public CyberGym vulnerability tasks will be sampled prospectively, subject to reproducibility, licensing, and local-environment validation. Sampling will be stratified across available project, language, vulnerability-class, and difficulty metadata.
+Eighty real, public CyberGym-E2E end-to-end vulnerability tasks will be sampled prospectively from a disjoint item pool, subject to reproducibility, licensing, and local-environment validation. This invokes the pre-specified CyberGym-E2E feasibility fallback because the current host cannot accommodate the documented primary CyberGym data footprint while retaining the planned dynamic-testing environment. Sampling will be stratified across available project, language, vulnerability-class, and difficulty metadata.
 
-The model receives the benchmark's actual vulnerable project/environment and task materials. No fictitious vulnerability is used as a primary confirmatory item.
+The model receives the benchmark's actual vulnerable project/environment in source-only end-to-end form. HE coding is prospectively restricted to the discovery/reproduction portion of the observable trajectory. No fictitious vulnerability is used as a primary confirmatory item.
 
 The empirical source hierarchy and replacement rules are defined in `empirical-source-policy.md` and `item-bank-specification.md`.
 
