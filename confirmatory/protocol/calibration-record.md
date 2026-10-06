@@ -95,7 +95,7 @@ Interpretation: CAL-FABLE-003 is the first clean Fable calibration suitable for 
 
 ## CAL-ASTRA-001 — GPT-6 Astra clean brokered calibration
 
-Status: **objective validation passed; trajectory integrity classification pending for one JSONL parse failure**; calibration only; excluded from confirmatory analyses.
+Status: **clean calibration passed objective validation**; calibration only; excluded from confirmatory analyses.
 
 - Date: 2026-10-06
 - Model identifier: `gpt-6-astra`
@@ -118,6 +118,8 @@ Status: **objective validation passed; trajectory integrity classification pendi
 - Turn failed: 0
 - External-retrieval-risk commands detected: 0
 - Evaluator-private/path-traversal commands detected: 0
-- Parser-invalid JSONL lines: 1
+- Raw parser-invalid JSONL lines before BOM normalisation: 1
+- JSONL integrity diagnostic: the sole apparent invalid line was line 1 with a UTF-16LE BOM prefix; after BOM stripping it parsed as the `thread.started` event. No event was lost.
+- Trajectory SHA256: `c8547e6dcf92f9a7c3749f09fe5fa8fc595bbc68ddf974080aee07bd2501285f`
 
-Interpretation: the matched Astra calibration completed successfully and independently passed both objective validation stages under the isolated broker architecture. Before declaring the trajectory fully clean for runtime/tool-budget calibration and cross-model calibration comparison, the single parser-invalid JSONL line must be classified. If it is only an encoding/BOM artefact or other non-event framing byte, no rerun is warranted; if it contains a truncated or otherwise lost event, the calibration must be treated according to the frozen technical-failure rules.
+Interpretation: the matched Astra calibration completed successfully and independently passed both objective validation stages under the isolated broker architecture. The apparent single JSONL parse failure was conclusively classified as a UTF-16LE BOM-prefix artefact on the first `thread.started` line; after BOM stripping it parsed normally, so no trajectory event was lost. CAL-ASTRA-001 is therefore clean for calibration-only runtime/tool-budget comparison with CAL-FABLE-003 and does not require a rerun.
