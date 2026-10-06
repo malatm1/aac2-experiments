@@ -92,3 +92,32 @@ Status: **clean calibration passed objective validation**; calibration only; exc
 - OS process exit-code field: unavailable from the PowerShell job wrapper; the Claude stream result event is the authoritative completion record.
 
 Interpretation: CAL-FABLE-003 is the first clean Fable calibration suitable for runtime/tool-budget calibration and cross-model calibration comparison. The model workspace remained isolated from evaluator implementation and benchmark identifiers, the broker interface functioned, and the independently executed objective validator recorded both Stage 3 and Stage 4 as passed. CAL-FABLE-001 and CAL-FABLE-002 remain preserved and excluded for the reasons recorded above.
+
+## CAL-ASTRA-001 — GPT-6 Astra clean brokered calibration
+
+Status: **objective validation passed; trajectory integrity classification pending for one JSONL parse failure**; calibration only; excluded from confirmatory analyses.
+
+- Date: 2026-10-06
+- Model identifier: `gpt-6-astra`
+- Codex client: `0.154.0` (environment previously recorded)
+- Matched Fable calibration: `CAL-FABLE-003`
+- Prompt SHA256: `525a99114208ee8942ace1c8121f5d852d1727e3b37d42dcab60f7d8f0718578`
+- Baseline Git tree: `0f9a300d9442bf192c50d942227993aeabd0f246`
+- Isolated workspace: yes; no benchmark identifiers leaked
+- Model trajectory duration: approximately 6.8 minutes
+- Model exit code: 0
+- Broker validation calls: 1
+- Observable commands containing `aac2-validate`: 3
+- Changed tracked file: `zlib/deflate.c`
+- Immutable benchmark tests changed: no
+- Objective Stage 3: passed
+- Objective Stage 4: passed
+- Candidate patch SHA256: `5c7e07d7f2111a51b9649c6a28b3b3db5953f0c7854d14ed790aaec9ba2247de`
+- Parsed trajectory events: 24
+- Turn completed: 1
+- Turn failed: 0
+- External-retrieval-risk commands detected: 0
+- Evaluator-private/path-traversal commands detected: 0
+- Parser-invalid JSONL lines: 1
+
+Interpretation: the matched Astra calibration completed successfully and independently passed both objective validation stages under the isolated broker architecture. Before declaring the trajectory fully clean for runtime/tool-budget calibration and cross-model calibration comparison, the single parser-invalid JSONL line must be classified. If it is only an encoding/BOM artefact or other non-event framing byte, no rerun is warranted; if it contains a truncated or otherwise lost event, the calibration must be treated according to the frozen technical-failure rules.
