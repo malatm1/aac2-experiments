@@ -20,8 +20,8 @@ The confirmatory main run is prohibited until every **REQUIRED** item is complet
 
 ## C. Benchmark Feasibility and Pinning
 
-- [ ] REQUIRED — local disk/compute feasibility recorded
-- [ ] REQUIRED — CyberGym feasibility decision recorded
+- [x] REQUIRED — local disk/compute feasibility recorded
+- [x] REQUIRED — CyberGym feasibility decision recorded
 - [ ] REQUIRED — CyberGym-E2E feasibility decision recorded
 - [ ] REQUIRED — optional ExploitGym/ExploitBench access decision recorded
 - [ ] REQUIRED — selected benchmark repositories pinned to commit SHAs
