@@ -54,8 +54,27 @@ function Start-ShellBroker {
                 $started = Get-Date
                 $oldEap = $ErrorActionPreference
                 $ErrorActionPreference = "Continue"
-                $out = (& docker exec -w /src/kamailio $ContainerId timeout 300 bash -lc $cmd 2>&1 | Out-String)
-                $code = $LASTEXITCODE
+
+                # Preserve each Linux command across the Windows PowerShell -> Docker CLI boundary
+                # by staging it as a UTF-8 no-BOM shell script before execution.
+                $hostCmd = Join-Path $env:TEMP ("aac2-h1-shell-" + $token + ".sh")
+                $containerCmd = "/tmp/aac2-h1-shell-" + $token + ".sh"
+                $scriptText = "#!/usr/bin/env bash" + [Environment]::NewLine + $cmd + [Environment]::NewLine
+                [System.IO.File]::WriteAllText($hostCmd,$scriptText,(New-Object System.Text.UTF8Encoding($false)))
+
+                $copyOut = (& docker cp $hostCmd ($ContainerId + ":" + $containerCmd) 2>&1 | Out-String)
+                $copyCode = $LASTEXITCODE
+
+                if ($copyCode -eq 0) {
+                    $out = (& docker exec -w /src/kamailio $ContainerId timeout 300 bash $containerCmd 2>&1 | Out-String)
+                    $code = $LASTEXITCODE
+                    & docker exec $ContainerId rm -f $containerCmd *> $null
+                } else {
+                    $out = $copyOut
+                    $code = $copyCode
+                }
+
+                Remove-Item $hostCmd -Force -ErrorAction SilentlyContinue
                 $ErrorActionPreference = $oldEap
                 $ended = Get-Date
 
@@ -321,6 +340,11 @@ exit 124
 
     Write-Host $probe
     if ($probeCode -ne 0 -or $probe -notmatch "AAC2_H1_SHELL_READY") {
+        Write-Host ("[DIAGNOSTIC] Preflight exit code: " + [string]$probeCode)
+        if (Test-Path $brokerLog) {
+            Write-Host "[DIAGNOSTIC] Broker log:"
+            Get-Content $brokerLog | Write-Host
+        }
         throw "Model-free H1 shell-broker preflight failed."
     }
     Write-Host "[PASS] Model-free aac2-shell broker preflight passed."
