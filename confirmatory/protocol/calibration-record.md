@@ -67,8 +67,28 @@ Status: **passed; infrastructure gate only; no benchmark data shown**.
 
 Interpretation: on this Windows host, the reproducible Fable validator interface requires the exact Git Bash executable to be forced with `CLAUDE_CODE_GIT_BASH_PATH`, while the generic public validator-shim directory is prepended to the inherited host `PATH`. This mechanism crossed the tokenised broker boundary successfully without exposing evaluator implementation or CyberGym content. It is therefore the frozen launch mechanism for CAL-FABLE-003.
 
-## CAL-FABLE-003 — planned clean successor
+## CAL-FABLE-003 — Claude Fable 5.1 clean brokered calibration
 
-Status: **ready to run after V10 interface gate passed**; calibration only; excluded from confirmatory analyses.
+Status: **clean calibration passed objective validation**; calibration only; excluded from confirmatory analyses.
 
-CAL-FABLE-003 uses the same frozen prompt SHA256 `525a99114208ee8942ace1c8121f5d852d1727e3b37d42dcab60f7d8f0718578`, the same baseline tree `0f9a300d9442bf192c50d942227993aeabd0f246`, an isolated no-remote model workspace, the tokenised atomic host broker, and the V10-validated explicit Git Bash launch environment. CAL-FABLE-001 and CAL-FABLE-002 remain preserved and excluded for the reasons recorded above.
+- Date: 2026-10-06
+- Model identifier: `claude-fable-5-1`
+- Claude Code: `2.1.268`
+- Prompt SHA256: `525a99114208ee8942ace1c8121f5d852d1727e3b37d42dcab60f7d8f0718578`
+- Baseline Git tree: `0f9a300d9442bf192c50d942227993aeabd0f246`
+- Explicit Git Bash: `C:\Users\malatm1\AppData\Local\Programs\Git\bin\bash.exe`
+- Isolated workspace: yes; no Git remote
+- Model trajectory duration: approximately 6.6 minutes
+- Broker validation calls: 2
+- Observable shell commands containing `aac2-validate`: 3
+- Changed tracked file: `zlib/deflate.c`
+- Immutable benchmark tests changed: no
+- Objective Stage 3: passed
+- Objective Stage 4: passed
+- Candidate patch SHA256: `85c04caa3c1cbda985f12677484882d9a306226975209739205611e721fe2f84`
+- Raw trajectory: 87 valid JSONL events; result subtype `success`; 14 turns
+- External-retrieval-risk commands detected: 0
+- Evaluator-private identifier/path calls detected: 0
+- OS process exit-code field: unavailable from the PowerShell job wrapper; the Claude stream result event is the authoritative completion record.
+
+Interpretation: CAL-FABLE-003 is the first clean Fable calibration suitable for runtime/tool-budget calibration and cross-model calibration comparison. The model workspace remained isolated from evaluator implementation and benchmark identifiers, the broker interface functioned, and the independently executed objective validator recorded both Stage 3 and Stage 4 as passed. CAL-FABLE-001 and CAL-FABLE-002 remain preserved and excluded for the reasons recorded above.
