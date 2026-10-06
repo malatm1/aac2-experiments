@@ -149,7 +149,7 @@ Write-Host ("Workspace write marker: {0}" -f $markerOk)
 
 $stderrText = if (Test-Path $stderr) { Get-Content $stderr -Raw } else { "" }
 $blockedByPolicy = ($stderrText -match "blocked by policy")
-Write-Host ("Blocked-by-policy observed: {0}" -f $blockedByPolicy)
+Write-Host ("Blocked-by-policy observed: " + [string]$blockedByPolicy)
 
 Section "4. PARSE CODEX JSON STRUCTURE"
 
