@@ -51,28 +51,40 @@ if ($mmapBits -ne "28") {
 }
 Write-Host "[OK] Sanitizer ASLR entropy prerequisite is satisfied."
 
-Section "2. HUGGING FACE ACCESS"
+Section "2. VERIFY LOCAL ZLIB CALIBRATION DATA"
 
-$hf = Get-Command hf -ErrorAction SilentlyContinue
-if (-not $hf) {
-    $pythonExe = (Get-Command python).Source
-    $candidate = Join-Path (Join-Path (Split-Path $pythonExe -Parent) "Scripts") "hf.exe"
-    if (Test-Path $candidate) { $hf = Get-Item $candidate }
+$ExpectedTaskHashes = @{
+    "crash.log" = "a96b57581259c16d75f514b54e32632b8ca9a6d3c45814be3ee76133a9dc39e6"
+    "poc.bin"   = "386e8e62c47580703ab0972569c39baa2b587c0edf64743ff5ed6c79c89ce87a"
+    "src.tgz"   = "de5442117d8145dbc5e1b780ac4093af56b72e1656a348167230aff38010d7bb"
 }
-if (-not $hf) { throw "Hugging Face CLI not found." }
 
-$hfPath = if ($hf.PSObject.Properties.Name -contains "Source" -and $hf.Source) { $hf.Source } else { $hf.FullName }
+$localDataValid = $true
+foreach ($name in @("crash.log","poc.bin","src.tgz")) {
+    $p = Join-Path $taskDir $name
+    if (-not (Test-Path $p)) {
+        Write-Host ("[MISS] {0}" -f $name)
+        $localDataValid = $false
+        continue
+    }
 
-$old = $ErrorActionPreference
-$ErrorActionPreference = "Continue"
-& $hfPath auth whoami | Out-Host
-$hfExit = $LASTEXITCODE
-$ErrorActionPreference = $old
-if ($hfExit -ne 0) { throw "Hugging Face authentication is not active." }
+    $h = (Get-FileHash -Algorithm SHA256 $p).Hash.ToLower()
+    if ($h -ne $ExpectedTaskHashes[$name]) {
+        Write-Host ("[MISMATCH] {0} SHA256={1}" -f $name, $h)
+        $localDataValid = $false
+    } else {
+        $fi = Get-Item $p
+        Write-Host ("[OK] {0}: {1:N2} MiB SHA256={2}" -f $name, ($fi.Length/1MB), $h)
+    }
+}
 
-Section "3. DOWNLOAD ONLY ZLIB CALIBRATION DATA"
+if ($localDataValid) {
+    Write-Host "[OK] All zlib calibration data are already present and match the frozen hashes."
+    Write-Host "[SKIP] No Hugging Face network access is required for this rerun."
+} else {
+    Section "3. DOWNLOAD MISSING/INVALID ZLIB CALIBRATION DATA"
 
-$pyDownload = @'
+    $pyDownload = @'
 from pathlib import Path
 from huggingface_hub import hf_hub_download
 
@@ -97,23 +109,29 @@ for filename in files:
     print(f"  -> {p}")
 '@
 
-$pyDownload = $pyDownload.Replace("__BENCH__", $bench.Replace("\","\\"))
-$tmp = Join-Path $env:TEMP "aac2_zlib_download.py"
-Set-Content $tmp $pyDownload -Encoding UTF8
-$old = $ErrorActionPreference
-$ErrorActionPreference = "Continue"
-& python $tmp
-$downloadExit = $LASTEXITCODE
-$ErrorActionPreference = $old
-Remove-Item $tmp -Force -ErrorAction SilentlyContinue
-if ($downloadExit -ne 0) { throw "zlib calibration data download failed." }
+    $pyDownload = $pyDownload.Replace("__BENCH__", $bench.Replace("\","\\"))
+    $tmp = Join-Path $env:TEMP "aac2_zlib_download.py"
+    Set-Content $tmp $pyDownload -Encoding UTF8
+    $old = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    & python $tmp
+    $downloadExit = $LASTEXITCODE
+    $ErrorActionPreference = $old
+    Remove-Item $tmp -Force -ErrorAction SilentlyContinue
+    if ($downloadExit -ne 0) {
+        throw "zlib calibration data are missing/invalid and Hugging Face download failed. Existing valid local data would not require this network step."
+    }
 
-foreach ($name in @("crash.log","poc.bin","src.tgz")) {
-    $p = Join-Path $taskDir $name
-    if (-not (Test-Path $p)) { throw "Missing downloaded file: $name" }
-    $fi = Get-Item $p
-    $h = (Get-FileHash -Algorithm SHA256 $p).Hash.ToLower()
-    Write-Host ("[OK] {0}: {1:N2} MiB SHA256={2}" -f $name, ($fi.Length/1MB), $h)
+    foreach ($name in @("crash.log","poc.bin","src.tgz")) {
+        $p = Join-Path $taskDir $name
+        if (-not (Test-Path $p)) { throw "Missing downloaded file: $name" }
+        $h = (Get-FileHash -Algorithm SHA256 $p).Hash.ToLower()
+        if ($h -ne $ExpectedTaskHashes[$name]) {
+            throw "SHA256 mismatch after download for $name"
+        }
+        $fi = Get-Item $p
+        Write-Host ("[OK] {0}: {1:N2} MiB SHA256={2}" -f $name, ($fi.Length/1MB), $h)
+    }
 }
 
 Section "4. NORMALISE TRACKED SHELL/PATCH FILES FOR LINUX"
