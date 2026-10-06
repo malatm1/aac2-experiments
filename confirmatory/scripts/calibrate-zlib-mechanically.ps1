@@ -61,9 +61,11 @@ if (-not $hf) {
 }
 if (-not $hf) { throw "Hugging Face CLI not found." }
 
+$hfPath = if ($hf.PSObject.Properties.Name -contains "Source" -and $hf.Source) { $hf.Source } else { $hf.FullName }
+
 $old = $ErrorActionPreference
 $ErrorActionPreference = "Continue"
-& $hf.FullName auth whoami | Out-Host
+& $hfPath auth whoami | Out-Host
 $hfExit = $LASTEXITCODE
 $ErrorActionPreference = $old
 if ($hfExit -ne 0) { throw "Hugging Face authentication is not active." }
