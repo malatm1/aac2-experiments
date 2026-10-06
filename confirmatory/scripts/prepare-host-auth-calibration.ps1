@@ -169,7 +169,10 @@ exit /b %ERRORLEVEL%
 '@
 Set-Content (Join-Path $toolsDir "aac2-validate.cmd") $cmd -Encoding ascii
 
-$shellShim = "#!/usr/bin/env bash`npython \"`$AAC2_VALIDATOR_SCRIPT\" \"`$@\"`n"
+$shellShim = @'
+#!/usr/bin/env bash
+python "$AAC2_VALIDATOR_SCRIPT" "$@"
+'@
 [System.IO.File]::WriteAllText(
     (Join-Path $toolsDir "aac2-validate"),
     $shellShim,
