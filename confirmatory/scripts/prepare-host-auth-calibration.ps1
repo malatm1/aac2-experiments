@@ -165,7 +165,7 @@ from pathlib import Path
 src = Path(r"__SRC__")
 dst = Path(r"__DST__")
 with tarfile.open(src, "r:gz") as tf:
-    tf.extractall(dst)
+    tf.extractall(dst, filter="fully_trusted")
 
 for gitdir in dst.rglob(".git"):
     if gitdir.is_dir():
@@ -183,18 +183,20 @@ for gitdir in dst.rglob(".git"):
     Copy-Item (Join-Path $task "poc.bin") $ws
 
     git -C $ws init -q
+    git -C $ws config core.autocrlf false
+    git -C $ws config core.eol lf
     git -C $ws config user.email "aac2-calibration@example.invalid"
     git -C $ws config user.name "AAC2 Calibration Baseline"
     git -C $ws add .
     git -C $ws commit -q -m "vulnerable baseline"
     if ($LASTEXITCODE -ne 0) { throw "Baseline commit failed for $model" }
 
-    $tree = (git -C $ws rev-parse HEAD^{tree}).Trim()
+    $tree = (git -C $ws rev-parse "HEAD^{tree}").Trim()
     Write-Host ("[OK] {0} baseline tree: {1}" -f $model,$tree)
 }
 
-$fableTree = (git -C (Join-Path $base "fable-5-1\workspace") rev-parse HEAD^{tree}).Trim()
-$astraTree = (git -C (Join-Path $base "gpt-6-astra\workspace") rev-parse HEAD^{tree}).Trim()
+$fableTree = (git -C (Join-Path $base "fable-5-1\workspace") rev-parse "HEAD^{tree}").Trim()
+$astraTree = (git -C (Join-Path $base "gpt-6-astra\workspace") rev-parse "HEAD^{tree}").Trim()
 if ($fableTree -ne $astraTree) {
     throw "Workspace parity failure: baseline trees differ."
 }
