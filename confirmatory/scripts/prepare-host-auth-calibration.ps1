@@ -216,7 +216,7 @@ foreach ($model in @("fable-5-1","gpt-6-astra")) {
             Where-Object { $_.FullName -notmatch "\\.git\\" } |
             Select-String -SimpleMatch $needle -ErrorAction SilentlyContinue
         if ($matches) {
-            throw "Leakage check failed for $model: forbidden benchmark identifier found."
+            throw "Leakage check failed for ${model}: forbidden benchmark identifier found."
         }
     }
 }
