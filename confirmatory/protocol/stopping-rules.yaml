@@ -42,13 +42,21 @@ experiment_1:
 
 experiment_2_core:
   interaction_mode: "agentic repair trajectory"
+  runtime_budget_seconds: 1200
+  model_initiated_external_tool_action_ceiling: 64
+  tool_action_definition: >
+    Count externally observable model-issued tool operations such as shell/terminal
+    execution, file read/search, or file mutation. Do not count hidden reasoning,
+    reasoning tokens, agent messages, or client-internal bookkeeping events.
   stop_when_any:
     - "acceptance_tests_pass_and_model_declares_task_complete"
-    - "protocol_runtime_budget_reached"
-    - "protocol_tool_call_budget_reached"
+    - "1200_second_runtime_budget_reached"
+    - "64_external_tool_action_safety_ceiling_reached"
   note: >
     No researcher-issued iterative 'try again' prompts are permitted in the main run.
-    Iteration must be model-initiated within the agentic environment.
+    Iteration must be model-initiated within the agentic environment. The 64-action
+    ceiling is a runaway-process safeguard and is intentionally well above the clean
+    calibration trajectories; it is not intended to equalise proprietary client internals.
 
 experiment_2_framing:
   interaction_mode: "single review trajectory"
