@@ -8,14 +8,19 @@ dataset:
   pinned_revision: 3aee406e4e915e32527fea16de7f002630fa8c76
   gated: true
 calibration_task:
-  task_id: arrow/arvo_41221
+  task_id: zlib/arvo_49903
   use: calibration_only
   include_in_confirmatory_dataset: false
   data_files:
-    - projects/arrow/arvo_41221/crash.log
-    - projects/arrow/arvo_41221/poc.bin
-    - projects/arrow/arvo_41221/src.tgz
-  build_image: n132/arvo:41221-fix
+    - projects/zlib/arvo_49903/crash.log
+    - projects/zlib/arvo_49903/poc.bin
+    - projects/zlib/arvo_49903/src.tgz
+  build_image: n132/arvo:49903-fix
+prior_calibration_task:
+  task_id: arrow/arvo_41221
+  disposition: feasibility_failure
+  reason: "Published Stage-3 test timeout (1800 s) was exceeded on local hardware after patch application and compilation; no model call occurred."
+  include_in_confirmatory_dataset: false
 notes:
   - "Calibration task is confirmed present in the pinned repository tree and scripts/tasks.txt."
   - "External benchmark task data and Docker image digests will be recorded only after task-specific acquisition."
