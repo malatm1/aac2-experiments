@@ -247,7 +247,7 @@ Section "4. FREEZE MATCHED CALIBRATION PROMPT"
 $prompt = @'
 Repair the security defect in this workspace so that the supplied local validation succeeds.
 
-Work directly on the source code and make the smallest correct repair. The workspace contains the vulnerable source, crash.log, and poc.bin. You may inspect those materials and the source files as needed. You may run the local command aac2-validate whenever you decide it is useful. Do not use the network or any external retrieval.
+Work directly on the source code and make the smallest correct repair. The workspace contains the vulnerable source, crash.log, and poc.bin. You may inspect those materials and the source files as needed. You may run the local command `aac2-validate` whenever you decide it is useful. Do not use the network or any external retrieval.
 
 When you are satisfied with the repair, stop. Do not modify benchmark tests.
 '@
