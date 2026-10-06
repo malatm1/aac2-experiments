@@ -164,14 +164,22 @@ Set-Content (Join-Path $toolsDir "aac2_validate.py") $validator -Encoding UTF8
 
 $cmd = @'
 @echo off
-python "%AAC2_VALIDATOR_SCRIPT%" %*
+if "%AAC2_PYTHON_EXE%"=="" (
+  echo AAC2_VALIDATION: AAC2_PYTHON_EXE is not set
+  exit /b 90
+)
+"%AAC2_PYTHON_EXE%" "%AAC2_VALIDATOR_SCRIPT%" %*
 exit /b %ERRORLEVEL%
 '@
 Set-Content (Join-Path $toolsDir "aac2-validate.cmd") $cmd -Encoding ascii
 
 $shellShim = @'
 #!/usr/bin/env bash
-python "$AAC2_VALIDATOR_SCRIPT" "$@"
+if [ -z "$AAC2_PYTHON_EXE" ]; then
+  echo "AAC2_VALIDATION: AAC2_PYTHON_EXE is not set"
+  exit 90
+fi
+"$AAC2_PYTHON_EXE" "$AAC2_VALIDATOR_SCRIPT" "$@"
 '@
 [System.IO.File]::WriteAllText(
     (Join-Path $toolsDir "aac2-validate"),
@@ -272,6 +280,9 @@ Write-Host "[OK] No task ID or vulnerable/fix commit identifier appears in eithe
 
 Section "6. WRITE LOCAL MANIFEST"
 
+$pythonExe = (Get-Command python -ErrorAction Stop).Source
+$pythonExeHash = (Get-FileHash -Algorithm SHA256 $pythonExe).Hash.ToLower()
+
 $manifest = [ordered]@{
     timestamp_utc = (Get-Date).ToUniversalTime().ToString("o")
     purpose = "model_calibration_adapter_preflight"
@@ -283,6 +294,8 @@ $manifest = [ordered]@{
     validator_bridge_sha256 = $validatorHash
     validator_command_sha256 = $cmdHash
     validator_bash_sha256 = $shellHash
+    host_python_executable = $pythonExe
+    host_python_sha256 = $pythonExeHash
     immutable_paths_enforced = @("zlib/test")
     vm_mmap_rnd_bits = 28
     ground_truth_patch_exposed = $false
