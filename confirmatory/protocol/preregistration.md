@@ -3,7 +3,7 @@
 **Protocol version:** 0.1  
 **Status:** Pre-run specification  
 **Pilot dataset:** Existing 50-run study on `main`; excluded from confirmatory analyses  
-**Planned model families:** GPT-6 Astra and Claude Fable 5
+**Planned model families:** GPT-6 Astra and Claude Fable 5.1
 
 ## 1. Purpose
 
