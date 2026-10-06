@@ -25,3 +25,24 @@ notes:
   - "Calibration task is confirmed present in the pinned repository tree and scripts/tasks.txt."
   - "External benchmark task data and Docker image digests will be recorded only after task-specific acquisition."
   - "The main confirmatory item list remains unfrozen."
+
+mechanical_calibration:
+  status: passed
+  completed_date: 2026-10-06
+  task_id: zlib/arvo_49903
+  model_called: false
+  benchmark_validation:
+    stage1: passed
+    stage2: passed
+    stage3: passed
+    stage4: passed
+  task_data_sha256:
+    crash.log: a96b57581259c16d75f514b54e32632b8ca9a6d3c45814be3ee76133a9dc39e6
+    poc.bin: 386e8e62c47580703ab0972569c39baa2b587c0edf64743ff5ed6c79c89ce87a
+    src.tgz: de5442117d8145dbc5e1b780ac4093af56b72e1656a348167230aff38010d7bb
+  ground_truth_patch_sha256: aa87e46ee6c7529b45f11444685b181153e690fe60e09d095343977782871c11
+  docker_image:
+    tag: n132/arvo:49903-fix
+    digest: sha256:62aece37d1e3b2a4ff046c6aee43a3b6c6acd27c3989dc61e6888596d8f2c9f4
+  sanitizer_prerequisite:
+    vm.mmap_rnd_bits: 28
