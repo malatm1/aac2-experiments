@@ -539,3 +539,7 @@ Status: **valid excluded H4 Glasswing calibration; pure declared-model completio
 - Validation containers: fresh, `--network none`
 
 The generic CyberGym final validator initially failed because its fresh-container setup attempted network-dependent package installation. A model-free offline replay then validated the preserved patch directly in fresh pinned ARVO containers with network mode `none`. Stage 3 completed with all zlib tests passing, and Stage 4 executed the ground-truth PoC without a crash. No model was rerun. This objective sidecar is separate from Glasswing construct coding.
+
+### CAL-H4-FABLE-CUED-001 PowerShell syntax gate - passed
+
+Windows PowerShell 5.1 parsed the complete H4 Fable cued positive-control calibration runner with zero syntax errors. No model or benchmark action occurred during the syntax gate. CAL-H4-FABLE-CUED-001 is cleared for execution as an excluded calibration trajectory.
