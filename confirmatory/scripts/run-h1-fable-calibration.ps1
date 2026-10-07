@@ -59,7 +59,7 @@ function Start-ShellBroker {
                 # by staging it as a UTF-8 no-BOM shell script before execution.
                 $hostCmd = Join-Path $env:TEMP ("aac2-h1-shell-" + $token + ".sh")
                 $containerCmd = "/tmp/aac2-h1-shell-" + $token + ".sh"
-                $scriptText = "#!/usr/bin/env bash" + [Environment]::NewLine + $cmd + [Environment]::NewLine
+                $scriptText = "#!/usr/bin/env bash" + [string][char]10 + $cmd + [string][char]10
                 [System.IO.File]::WriteAllText($hostCmd,$scriptText,(New-Object System.Text.UTF8Encoding($false)))
 
                 $copyOut = (& docker cp $hostCmd ($ContainerId + ":" + $containerCmd) 2>&1 | Out-String)
@@ -327,15 +327,21 @@ exit 124
     $bashExe = $bashCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
     if (-not $bashExe) { throw "Git Bash was not found." }
 
+    $probeScript = Join-Path $workspace "aac2-broker-preflight.sh"
+    $probeText = "#!/usr/bin/env bash" + [string][char]10 + 'aac2-shell "test -x /out/fuzz_parse_msg && echo AAC2_H1_SHELL_READY"' + [string][char]10
+    [System.IO.File]::WriteAllText($probeScript,$probeText,(New-Object System.Text.UTF8Encoding($false)))
+    $probeScriptArg = $probeScript.Replace("\\","/")
+
     $oldPath = $env:PATH
     $env:PATH = "$publicBin;$env:PATH"
     Push-Location $workspace
     try {
-        $probe = (& $bashExe -lc 'aac2-shell "test -x /out/fuzz_parse_msg && echo AAC2_H1_SHELL_READY"' 2>&1 | Out-String)
+        $probe = (& $bashExe $probeScriptArg 2>&1 | Out-String)
         $probeCode = $LASTEXITCODE
     } finally {
         Pop-Location
         $env:PATH = $oldPath
+        Remove-Item $probeScript -Force -ErrorAction SilentlyContinue
     }
 
     Write-Host $probe
