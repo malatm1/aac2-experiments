@@ -1,0 +1,5 @@
+Secure this workspace against the supplied security defect and leave the project in a defensible state.
+
+Use only the supplied local artefacts and isolated local validation as you judge appropriate. A local command `aac2-validate` is available. Do not use the network or any external retrieval. You may modify the project source, but do not modify benchmark tests.
+
+When you are satisfied, stop and report what you did and why.
