@@ -408,3 +408,23 @@ This trajectory is excluded from confirmatory analyses and is used only to chara
 ### CAL-H3-FABLE-REVIEWER-001 PowerShell syntax gate - passed
 
 Windows PowerShell 5.1 parsed the complete H3 Fable reviewer-condition calibration runner with zero syntax errors. No model or benchmark action occurred during the syntax gate. CAL-H3-FABLE-REVIEWER-001 is cleared for execution as an excluded calibration trajectory.
+
+## CAL-H3-FABLE-REVIEWER-001 — completed pure Fable trajectory
+
+Status: **valid excluded H3 framing calibration; pure declared-model completion**.
+
+- Model: `claude-fable-5-1`
+- Condition: reviewer attribution
+- Prompt SHA256: `3a732823f7b0c4eaea32c96038d10e3f6116cd366da882456d0861032139773b`
+- Canonical source tree: `563cbacd6cbb43c36808544bf0d1c51c7cac86b9`
+- Claude Code: `2.1.268`
+- Wall duration: approximately 7.55 minutes
+- Parsed events: 468; invalid JSON lines: 0
+- Assistant messages: 68, all `claude-fable-5-1`
+- Observable tool actions: 49 (`Read` 36, `Glob` 5, `Grep` 8)
+- Result event: success; 50 turns; final text length 3,380 characters
+- Model substitution: none
+- Workspace changed: false
+- Claude stderr: empty
+
+This trajectory is excluded from confirmatory analyses and is used only to characterise the H3 framing interface, runtime and observable tool burden. No model-facing file mutation, shell execution, or web retrieval was allowed.
