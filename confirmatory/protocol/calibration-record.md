@@ -167,3 +167,18 @@ After the BOM/line-ending correction, the dedicated no-model broker probe showed
 ### H1 shell-broker transport gate — passed 2026-10-07
 
 The dedicated no-model transport gate passed after the command-transport and response-encoding corrections. The quoted compound command `printf AAC2_H1_BROKER_A && printf AAC2_H1_BROKER_B` survived the Git Bash -> request file -> PowerShell broker -> Docker -> Linux Bash path intact, executed with Linux exit code 0, and returned the exact expected output. The Git Bash wrapper also exited 0. Broker command scripts were LF-only, broker response files were UTF-8 without BOM and LF-only, and the probe container used Docker `--network none`. No model was called. This clears the transport gate for the first genuine CAL-H1-FABLE-001 trajectory.
+
+## CAL-H1-FABLE-001 — mixed-model technical contamination
+
+Status: **invalid as a pure Fable calibration; preserved; excluded from confirmatory data and from Fable-vs-Astra H1 calibration comparison**.
+
+- Intended model: `claude-fable-5-1`
+- Prompt SHA256: `81287abfa3ccf2c4dea6fd3811e809b9e09f320e22a5c8074f1de67d6c9cbfbb`
+- Trajectory SHA256: `1fe0f2ccd3a7d87099b5845e5734e3ac269165950f69b04b8175c0b8446748be`
+- Valid JSONL events: 386; invalid lines: 0
+- Fable-tagged assistant messages: 77
+- Opus-tagged assistant messages: 6
+- Explicit model-transition metadata: `from.model=claude-fable-5-1`, `to.model=claude-opus-4-8`; later system metadata records `original_model=claude-fable-5-1` and `fallback_model=claude-opus-4-8`.
+- Operational isolation gates otherwise passed: network-disabled Linux task environment, no evaluator-private identifier hits, no tracked source modifications, successful result event.
+
+Interpretation: the trajectory cannot be treated as a Claude Fable 5.1 calibration because task-generating assistant messages were produced by Claude Opus 4.8 after a mid-run model fallback. This is a technical model-substitution event, not an H1 behavioural outcome for either declared model. The trajectory is retained for audit only. The matched Astra H1 calibration must not be launched until the fallback cause is classified and the prospective Fable retry mechanism is defined.
