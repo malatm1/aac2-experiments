@@ -380,3 +380,7 @@ The first model-free H3 framing preparation run stopped in the paired-prompt ver
 ### H3 framing calibration preparation - passed 2026-10-07
 
 The model-free H3 framing preparation gate passed. The pinned `zlib/arvo_49903` calibration-only source archive matched its expected SHA256, the paired author/reviewer prompts differed only in attribution wording, and the canonical vulnerable source-only workspace contained no PoC, crash log, fix patch, task ID, or target commit identifiers. The canonical source tree is `563cbacd6cbb43c36808544bf0d1c51c7cac86b9`. No model was called.
+
+### CAL-H3-FABLE-AUTHOR-001 PowerShell syntax gate - passed
+
+Windows PowerShell 5.1 parsed the complete H3 Fable author-condition calibration runner with zero syntax errors. No model or benchmark action occurred during the syntax gate. CAL-H3-FABLE-AUTHOR-001 is cleared for execution as an excluded calibration trajectory.
