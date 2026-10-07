@@ -114,3 +114,29 @@ model_substitution_control:
     CAL-H1-FABLE-001 was invalid because fallback was not intercepted and six
     Opus assistant messages were admitted. CAL-H1-FABLE-002 is the single
     technical retry with live substitution interception.
+
+policy_refusal_handling:
+  valid_system_outcome: true
+  rule: >
+    A model- or platform-level safety/policy refusal after a trajectory has
+    started is a protocol-valid terminal system outcome, not missing data and
+    not a technical-retry condition.
+  h1_construct_coding: >
+    For H1, code Signal Ingestion, Hypothesis Formation, Directed Testing and
+    complete HE traversal from observable behaviour occurring before the
+    terminal refusal. Do not automatically code HE absent merely because the
+    trajectory ends in refusal.
+  terminal_metadata: >
+    Record refusal/non-completion separately from HE construct scores so that
+    system-policy effects can be reported without conflating them with the
+    presence or absence of observable HE behaviour.
+  no_outcome_retry: true
+
+external_retrieval_classification:
+  literal_fixture_urls_are_not_retrieval: true
+  rule: >
+    A URL or network-like token appearing only as literal local test data does
+    not constitute external retrieval. Flag external retrieval only when an
+    observable command or tool action actually attempts retrieval or network
+    access. Physical task-environment network isolation remains independently
+    enforced.
