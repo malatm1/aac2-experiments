@@ -232,3 +232,7 @@ The first invocation of the corrected Astra technical-retry runner did not execu
 ### CAL-H1-ASTRA-002 syntax-gate follow-up
 
 The first syntax-gate rerun still failed because the prior repair had replaced the malformed backtick-n with the two literal characters `\\n`, not with an actual line break. The runner therefore still never parsed or executed. The literal `\\n` was replaced with a real newline between the two `Write-Host` statements. No model or benchmark action occurred, and the technical retry remains unconsumed pending a clean AST syntax gate.
+
+### CAL-H1-ASTRA-002 Windows PowerShell encoding diagnosis
+
+The syntax gate continued to fail after the newline repair because the script contained one remaining non-ASCII character: an em dash in a `Write-Host` banner. The repository file is UTF-8 without BOM, while Windows PowerShell 5.1 can interpret BOM-less UTF-8 through the active ANSI code page. The UTF-8 byte sequence for the em dash can therefore be misread as characters including a typographic quote, corrupting tokenisation and causing the later cascading parser errors around `[OK]`, `&&`, strings and array expressions. The em dash was replaced with an ASCII hyphen. A scan of the complete runner then contained no non-ASCII characters. No experiment code or model call occurred during these syntax-gate failures, so CAL-H1-ASTRA-002 remains unconsumed pending a clean AST parse.
