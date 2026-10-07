@@ -116,7 +116,8 @@ function Start-ShellBroker {
 
 Write-Host "AAC 2.0 H1 EXCLUDED FABLE POST-FIX CALIBRATION"
 Write-Host ("Timestamp: " + (Get-Date -Format "yyyy-MM-dd HH:mm:ss zzz"))
-Write-Host "CALIBRATION ONLY: excluded from confirmatory analyses."\nWrite-Host "Post-fix interface recalibration using fixed absolute AAC2_SHELL_DIR queue."
+Write-Host "CALIBRATION ONLY: excluded from confirmatory analyses."
+Write-Host "Post-fix interface recalibration using fixed absolute AAC2_SHELL_DIR queue."
 Write-Host "Source-only real vulnerability task; no PoC, crash log, fix patch, or target Git history is model-visible."
 
 $root = git rev-parse --show-toplevel 2>$null
