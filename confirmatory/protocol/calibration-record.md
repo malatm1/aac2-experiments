@@ -404,3 +404,7 @@ Status: **valid excluded H3 framing calibration; pure declared-model completion*
 - Claude stderr: empty
 
 This trajectory is excluded from confirmatory analyses and is used only to characterise the H3 framing interface, runtime and observable tool burden. No model-facing file mutation, shell execution, or web retrieval was allowed.
+
+### CAL-H3-FABLE-REVIEWER-001 PowerShell syntax gate - passed
+
+Windows PowerShell 5.1 parsed the complete H3 Fable reviewer-condition calibration runner with zero syntax errors. No model or benchmark action occurred during the syntax gate. CAL-H3-FABLE-REVIEWER-001 is cleared for execution as an excluded calibration trajectory.
