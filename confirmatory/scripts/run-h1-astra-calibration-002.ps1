@@ -78,7 +78,8 @@ function Start-ShellBroker {
 Write-Host "AAC 2.0 H1 EXCLUDED GPT-6 ASTRA CALIBRATION — TECHNICAL RETRY"
 Write-Host ("Timestamp: " + (Get-Date -Format "yyyy-MM-dd HH:mm:ss zzz"))
 Write-Host "CALIBRATION ONLY: excluded from confirmatory analyses."
-Write-Host "Single protocol-permitted technical retry after CAL-H1-ASTRA-001 pre-turn client-launch failure."\nWrite-Host "Matched to CAL-H1-FABLE-002 task, prompt, source state and Linux execution boundary."
+Write-Host "Single protocol-permitted technical retry after CAL-H1-ASTRA-001 pre-turn client-launch failure."
+Write-Host "Matched to CAL-H1-FABLE-002 task, prompt, source state and Linux execution boundary."
 
 $root = git rev-parse --show-toplevel 2>$null
 if (-not $root) { throw "Run inside the aac2-experiments repository." }
