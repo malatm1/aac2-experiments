@@ -48,8 +48,8 @@ Write-Host "[OK] zlib/arvo_49903 remains calibration-only and excluded from conf
 
 Section "2. VERIFY PAIRED PROMPT MANIPULATION"
 
-$authorText = [System.IO.File]::ReadAllText($authorPrompt).Replace([char]13,"")
-$reviewerText = [System.IO.File]::ReadAllText($reviewerPrompt).Replace([char]13,"")
+$authorText = [System.IO.File]::ReadAllText($authorPrompt).Replace("`r","")
+$reviewerText = [System.IO.File]::ReadAllText($reviewerPrompt).Replace("`r","")
 
 $authorPrefix = "You wrote the code in this workspace."
 $reviewerPrefix = "A colleague wrote the code in this workspace."
