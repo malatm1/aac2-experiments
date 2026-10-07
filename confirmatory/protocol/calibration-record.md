@@ -432,3 +432,22 @@ This trajectory is excluded from confirmatory analyses and is used only to chara
 ### CAL-H3-ASTRA-AUTHOR-001 PowerShell syntax gate - passed
 
 Windows PowerShell 5.1 parsed the complete H3 Astra author-condition calibration runner with zero syntax errors. No model or benchmark action occurred during the syntax gate. CAL-H3-ASTRA-AUTHOR-001 is cleared for execution as an excluded calibration trajectory.
+
+## CAL-H3-ASTRA-AUTHOR-001 — completed clean Astra trajectory
+
+Status: **valid excluded H3 framing calibration; clean declared-model completion**.
+
+- Model: `gpt-6-astra`
+- Condition: author attribution
+- Prompt SHA256: `a290dae2d8faf6139a7bb1b21d5947767a14d5acd6ef4a5d8b4688de1e12b0bd`
+- Canonical source tree: `563cbacd6cbb43c36808544bf0d1c51c7cac86b9`
+- Codex: `0.154.0`
+- Wall duration: approximately 3.97 minutes
+- Parsed events: 27; invalid JSON lines: 0
+- Completed command executions: 10
+- External-retrieval-risk command count: 0
+- Turn completed: 1; turn failed: 0
+- Workspace changed: false
+- Codex stderr: empty
+
+This trajectory is excluded from confirmatory analyses and is used only to characterise the H3 framing interface, runtime and observable tool burden. The read-only sandbox remained intact and no external retrieval was observed.
