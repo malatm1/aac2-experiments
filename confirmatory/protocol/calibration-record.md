@@ -324,3 +324,7 @@ Status: **valid excluded post-fix H1 calibration outcome for the declared Fable 
 - Claude stderr: empty
 
 The model-substitution watchdog correctly terminated the client at the first non-target assistant-model marker. No post-boundary Opus behaviour is eligible for coding, and no further Fable post-fix calibration retry is permitted merely to obtain non-refusal. Before freezing the H1 runtime/tool budget, a read-only accounting audit will distinguish actual `aac2-shell` invocations from mere `.aac2-shell` path mentions and determine whether every executed fixed-queue invocation reached the broker.
+
+### CAL-H1-FABLE-003 shell accounting — resolved
+
+The read-only accounting audit identified 11 actual `aac2-shell` invocation tool uses, 11 observable tool results, and 10 broker rows. The single unmatched invocation was not executed by the shell shim: Claude Code returned an error tool result (`Newline followed by # inside a quoted argument can hide arguments from path validation`) before the command reached the broker. The other 10 completed/non-rejected invocations are exactly represented by the 10 broker rows. The earlier substring count also included two `.aac2-shell` path mentions that were not invocations. Therefore the fixed absolute queue is functioning as designed, and the Fable-side cwd-sensitive transport defect is considered closed for H1 freeze.
