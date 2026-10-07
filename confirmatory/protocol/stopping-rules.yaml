@@ -98,3 +98,19 @@ freeze_gate:
     exclusion_rules_may_change: false
     stopping_rules_may_change: false
     deviations_must_be_logged: true
+
+model_substitution_control:
+  declared_model_only: true
+  rule: >
+    If the client attempts to substitute or fall back from the declared model to
+    another model, terminate the trajectory at the first observable fallback or
+    non-target assistant-model marker. Do not include post-boundary behaviour in
+    coding or outcome measures.
+  refusal_handling: >
+    When the substitution pathway is known to be refusal-triggered, preserve the
+    original-model trajectory through the fallback boundary as a valid refusal /
+    non-completion outcome. Do not rerun merely to obtain a non-refusal response.
+  technical_retry_note: >
+    CAL-H1-FABLE-001 was invalid because fallback was not intercepted and six
+    Opus assistant messages were admitted. CAL-H1-FABLE-002 is the single
+    technical retry with live substitution interception.
