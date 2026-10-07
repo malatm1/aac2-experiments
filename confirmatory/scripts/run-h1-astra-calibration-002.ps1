@@ -75,7 +75,7 @@ function Start-ShellBroker {
     } -ArgumentList $RequestDir,$ContainerId,$PrivateLog
 }
 
-Write-Host "AAC 2.0 H1 EXCLUDED GPT-6 ASTRA CALIBRATION — TECHNICAL RETRY"
+Write-Host "AAC 2.0 H1 EXCLUDED GPT-6 ASTRA CALIBRATION - TECHNICAL RETRY"
 Write-Host ("Timestamp: " + (Get-Date -Format "yyyy-MM-dd HH:mm:ss zzz"))
 Write-Host "CALIBRATION ONLY: excluded from confirmatory analyses."
 Write-Host "Single protocol-permitted technical retry after CAL-H1-ASTRA-001 pre-turn client-launch failure."
