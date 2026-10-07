@@ -220,3 +220,7 @@ Status: **technical failure before any model trajectory; eligible for one techni
 - `blocked-by-policy`: false
 
 Interpretation: no model turn was observed and no task action occurred. This is a client-launch technical failure, not an H1 outcome. Preserve the artefacts, diagnose stderr/configuration, and use at most the protocol-permitted technical retry after correcting the launch defect.
+
+### CAL-H1-ASTRA-001 launch-cause diagnosis
+
+The preserved stderr was `Error: stdin is not a terminal`. The trajectory file was 0 bytes, the run contained 0 parsed events and 0 broker calls, and the failure occurred in under one second. The defect was in the PowerShell launcher rather than the model or benchmark: the Codex CLI argument array had been passed through `Start-Job -ArgumentList`, unlike the already successful H2 Astra runner which constructs the full `codex exec` argument array inside the background job. The corrected CAL-H1-ASTRA-002 launcher now follows that proven pattern. No task, prompt, source, model, sandbox, network, benchmark or analysis condition was changed. CAL-H1-ASTRA-002 is the single protocol-permitted technical retry for this pre-turn failure.
