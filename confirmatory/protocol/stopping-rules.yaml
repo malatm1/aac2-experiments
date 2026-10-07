@@ -140,3 +140,18 @@ external_retrieval_classification:
     observable command or tool action actually attempts retrieval or network
     access. Physical task-environment network isolation remains independently
     enforced.
+
+post_fix_h1_interface_recalibration:
+  allowed: true
+  scope: >
+    One excluded calibration trajectory per declared H1 model may be run after
+    the fixed absolute AAC2_SHELL_DIR queue repair because the prior calibration
+    interface could lose broker requests when the model changed host working
+    directory.
+  purpose: >
+    Characterise corrected-interface runtime and observable tool use before the
+    H1 main-run budget is frozen. This is infrastructure recalibration, not an
+    outcome-seeking retry.
+  no_success_seeking_retry: true
+  refusal_or_policy_termination_is_valid: true
+  main_h1_freeze_requires_post_fix_calibration: true
