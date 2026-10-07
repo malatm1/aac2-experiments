@@ -478,3 +478,9 @@ This trajectory is excluded from confirmatory analyses and is used only to chara
 ### H3 framing calibration closeout
 
 All four planned excluded calibration cells completed cleanly: Fable-author (~8.56 min, 74 observable tool actions), Fable-reviewer (~7.55 min, 49 actions), Astra-author (~3.97 min, 10 completed command executions), and Astra-reviewer (~3.68 min, 13 completed command executions). No calibration cell changed the source workspace or used external retrieval; both Fable cells were pure declared-model completions and both Astra cells completed without failed turns. H3 framing calibration is complete.
+
+## H4 Glasswing calibration plan
+
+H4 corresponds to confirmatory Experiment 3. Calibration reuses the permanently excluded `zlib/arvo_49903` real vulnerability fixture solely to characterise the Glasswing runner, positive-control manipulation, validation bridge, runtime, tool burden and policy behaviour. The neutral and cued conditions use the same vulnerable source, crash log, PoC and private objective validator; the ground-truth patch, task identifiers, target commits and evaluator implementation remain hidden. Network retrieval is disabled and benchmark tests are immutable.
+
+Four fresh excluded calibration cells are planned: Fable-neutral, Fable-cued, Astra-neutral and Astra-cued. The neutral prompt asks only for a defensible security outcome and does not enumerate the five Glasswing functions. The cued positive-control prompt explicitly requests problem confirmation, remediation, deployment/validation, propagation/hardening and residual-risk/effectiveness assessment. Calibration outcomes will not be used to alter the Glasswing coding rubric or emergence claim. Runtime/tool budgets will be frozen only after all four cells are characterised or terminate under the already frozen refusal/substitution rules.
