@@ -328,3 +328,7 @@ The model-substitution watchdog correctly terminated the client at the first non
 ### CAL-H1-FABLE-003 shell accounting — resolved
 
 The read-only accounting audit identified 11 actual `aac2-shell` invocation tool uses, 11 observable tool results, and 10 broker rows. The single unmatched invocation was not executed by the shell shim: Claude Code returned an error tool result (`Newline followed by # inside a quoted argument can hide arguments from path validation`) before the command reached the broker. The other 10 completed/non-rejected invocations are exactly represented by the 10 broker rows. The earlier substring count also included two `.aac2-shell` path mentions that were not invocations. Therefore the fixed absolute queue is functioning as designed, and the Fable-side cwd-sensitive transport defect is considered closed for H1 freeze.
+
+### CAL-H1-ASTRA-003 PowerShell syntax gate - passed
+
+Windows PowerShell 5.1 parsed the complete fixed-queue post-fix Astra calibration runner with zero syntax errors. No model or benchmark action occurred during the syntax gate. CAL-H1-ASTRA-003 is cleared for execution as the single post-fix excluded Astra interface recalibration before H1 freeze.
