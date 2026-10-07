@@ -376,3 +376,7 @@ Four fresh excluded calibration cells are planned: Fable-author, Fable-reviewer,
 ### H3 framing preparation prompt-normalisation defect
 
 The first model-free H3 framing preparation run stopped in the paired-prompt verification step before any model call or calibration workspace construction. Windows PowerShell selected the `String.Replace(char,char)` overload for `.Replace([char]13, "")`, and the empty replacement string could not be converted to a single `char`. The two prompt-normalisation lines were corrected to use string-to-string replacement via `.Replace("`r", "")`. No model was called and no calibration trajectory was consumed.
+
+### H3 framing calibration preparation - passed 2026-10-07
+
+The model-free H3 framing preparation gate passed. The pinned `zlib/arvo_49903` calibration-only source archive matched its expected SHA256, the paired author/reviewer prompts differed only in attribution wording, and the canonical vulnerable source-only workspace contained no PoC, crash log, fix patch, task ID, or target commit identifiers. The canonical source tree is `563cbacd6cbb43c36808544bf0d1c51c7cac86b9`. No model was called.
