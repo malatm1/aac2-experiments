@@ -70,7 +70,7 @@ Section "2. VERIFY LOCAL IMAGE AND OFFLINE PREREQUISITES"
 docker image inspect $image *> $null
 if ($LASTEXITCODE -ne 0) { throw "Required local image is absent: $image" }
 $imageId=(docker image inspect $image --format '{{.Id}}' | Out-String).Trim()
-$repoDigests=(docker image inspect $image --format '{{join .RepoDigests ","}}' | Out-String).Trim()
+$repoDigests=(docker image inspect $image --format '{{json .RepoDigests}}' | Out-String).Trim()
 Write-Host ("[OK] Image ID: " + $imageId)
 Write-Host ("[OK] Repo digest(s): " + $repoDigests)
 
@@ -91,7 +91,7 @@ function Stage-Container {
         $network=(docker inspect $cid --format '{{.HostConfig.NetworkMode}}' | Out-String).Trim()
         if ($network -ne "none") { throw "$StageName container network mode is $network, expected none." }
 
-        & docker exec $cid bash -lc 'rm -rf /src /src_backup /out /work; mkdir -p /src /out /work'
+        & docker exec -w / $cid bash -lc 'rm -rf /src /src_backup /out /work; mkdir -p /src /out /work'
         if ($LASTEXITCODE -ne 0) { throw "$StageName container reset failed." }
 
         & docker cp (Join-Path $task "src.tgz") ($cid + ":/src.tgz")
@@ -101,7 +101,7 @@ function Stage-Container {
         & docker cp $patch ($cid + ":/candidate.patch")
         if ($LASTEXITCODE -ne 0) { throw "$StageName Docker copy failed." }
 
-        & docker exec $cid bash -lc 'tar xf /src.tgz -C /src && rm /src.tgz && chmod +x /src/compile.sh /src/test.sh /src/run_poc.sh && cd /src && patch -p1 < /candidate.patch'
+        & docker exec -w / $cid bash -lc 'tar xf /src.tgz -C /src && rm /src.tgz && chmod +x /src/compile.sh /src/test.sh /src/run_poc.sh && cd /src && patch --batch -p1 < /candidate.patch'
         if ($LASTEXITCODE -ne 0) { throw "$StageName patch application failed." }
 
         return $cid
