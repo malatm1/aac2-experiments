@@ -94,7 +94,7 @@ function Start-ShellBroker {
                 $lines += "AAC2_SHELL_OUTPUT_END"
 
                 $tmp = $resp + ".tmp-" + [guid]::NewGuid().ToString("N")
-                [System.IO.File]::WriteAllLines($tmp,$lines,[System.Text.Encoding]::UTF8)
+                [System.IO.File]::WriteAllText($tmp,(($lines -join [string][char]10) + [string][char]10),(New-Object System.Text.UTF8Encoding($false)))
                 Move-Item -LiteralPath $tmp -Destination $resp -Force
 
                 $rec = [ordered]@{
