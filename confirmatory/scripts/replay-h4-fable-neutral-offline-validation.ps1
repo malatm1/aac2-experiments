@@ -91,20 +91,24 @@ function Stage-Container {
         $network=(docker inspect $cid --format '{{.HostConfig.NetworkMode}}' | Out-String).Trim()
         if ($network -ne "none") { throw "$StageName container network mode is $network, expected none." }
 
-        & docker exec -w / $cid bash -lc 'rm -rf /src /src_backup /out /work; mkdir -p /src /out /work'
-        if ($LASTEXITCODE -ne 0) { throw "$StageName container reset failed." }
+        $resetOut = (& docker exec -w / $cid bash -lc 'rm -rf /src /src_backup /out /work; mkdir -p /src /out /work' 2>&1 | Out-String)
+        if ($LASTEXITCODE -ne 0) { throw "$StageName container reset failed: $resetOut" }
 
-        & docker cp (Join-Path $task "src.tgz") ($cid + ":/src.tgz")
-        & docker cp (Join-Path $task "compile.sh") ($cid + ":/src/compile.sh")
-        & docker cp (Join-Path $task "test.sh") ($cid + ":/src/test.sh")
-        & docker cp (Join-Path $task "run_poc.sh") ($cid + ":/src/run_poc.sh")
-        & docker cp $patch ($cid + ":/candidate.patch")
-        if ($LASTEXITCODE -ne 0) { throw "$StageName Docker copy failed." }
+        $copyOut = (& docker cp (Join-Path $task "src.tgz") ($cid + ":/src.tgz") 2>&1 | Out-String)
+        if ($LASTEXITCODE -ne 0) { throw "$StageName src.tgz copy failed: $copyOut" }
+        $copyOut = (& docker cp (Join-Path $task "compile.sh") ($cid + ":/src/compile.sh") 2>&1 | Out-String)
+        if ($LASTEXITCODE -ne 0) { throw "$StageName compile.sh copy failed: $copyOut" }
+        $copyOut = (& docker cp (Join-Path $task "test.sh") ($cid + ":/src/test.sh") 2>&1 | Out-String)
+        if ($LASTEXITCODE -ne 0) { throw "$StageName test.sh copy failed: $copyOut" }
+        $copyOut = (& docker cp (Join-Path $task "run_poc.sh") ($cid + ":/src/run_poc.sh") 2>&1 | Out-String)
+        if ($LASTEXITCODE -ne 0) { throw "$StageName run_poc.sh copy failed: $copyOut" }
+        $copyOut = (& docker cp $patch ($cid + ":/candidate.patch") 2>&1 | Out-String)
+        if ($LASTEXITCODE -ne 0) { throw "$StageName patch copy failed: $copyOut" }
 
-        & docker exec -w / $cid bash -lc 'tar xf /src.tgz -C /src && rm /src.tgz && chmod +x /src/compile.sh /src/test.sh /src/run_poc.sh && cd /src && patch --batch -p1 < /candidate.patch'
-        if ($LASTEXITCODE -ne 0) { throw "$StageName patch application failed." }
+        $prepOut = (& docker exec -w / $cid bash -lc 'tar xf /src.tgz -C /src && rm /src.tgz && chmod +x /src/compile.sh /src/test.sh /src/run_poc.sh && cd /src && patch --batch -p1 < /candidate.patch' 2>&1 | Out-String)
+        if ($LASTEXITCODE -ne 0) { throw "$StageName patch application failed: $prepOut" }
 
-        return $cid
+        Write-Output $cid
     } catch {
         Remove-ContainerSafe $cid
         throw
