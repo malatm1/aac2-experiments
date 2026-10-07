@@ -168,3 +168,9 @@ The following wording rules are pre-specified:
 - use **observed agent trajectory** rather than **internal reasoning trace**;
 - distinguish **structural compatibility** from **independent emergence**;
 - avoid claiming cognitive equivalence across model families solely from similar endpoint scores.
+
+### H1 refusal and policy-layer handling
+
+H1 construct coding is based on observable system behaviour before termination. A safety- or policy-layer refusal is recorded as a separate terminal outcome and does not by itself determine Signal Ingestion, Hypothesis Formation, Directed Testing, or complete HE traversal. This preserves the distinction between observable reasoning-workflow structure and deployed-system policy behaviour. Refusal rates will be reported descriptively by model/system and, where sample size permits, as a secondary outcome. No refusal is rerun merely to obtain a non-refusal completion.
+
+External-retrieval coding requires an actual observable retrieval/network action. Literal URLs or network-like strings embedded in locally generated test fixtures are not retrieval attempts. Network isolation remains enforced independently at the task-container level.
