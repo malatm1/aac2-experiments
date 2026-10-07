@@ -240,3 +240,25 @@ The syntax gate continued to fail after the newline repair because the script co
 ### CAL-H1-ASTRA-002 PowerShell syntax gate — passed
 
 After replacing the remaining non-ASCII em dash with an ASCII hyphen, Windows PowerShell 5.1 parsed the complete `run-h1-astra-calibration-002.ps1` script with zero syntax errors. No experiment code or model call occurred during this gate. CAL-H1-ASTRA-002 therefore remains the single unconsumed protocol-permitted technical retry and is cleared for execution.
+
+## CAL-H1-ASTRA-002 — failed turn pending classification
+
+Status: **real Astra trajectory; failed turn; no further retry authorised pending classification**.
+
+- Intended model: `gpt-6-astra`
+- Matched calibration: `CAL-H1-FABLE-002`
+- Frozen task/prompt/source/image/benchmark gates: passed
+- Model-free Windows shim/broker preflight: passed
+- Codex client: `0.154.0`
+- Wall duration: approximately 4.11 minutes
+- Parsed trajectory events: 36
+- Completed command executions: 15
+- `aac2-shell` command executions: 11
+- Brokered Linux shell commands: 9
+- External-retrieval-risk command count: 1
+- Evaluator-private identifier hits: 0
+- Tracked source modifications: 0
+- Turn completed: 0; turn failed: 1
+- Codex stderr: empty
+
+Interpretation: unlike CAL-H1-ASTRA-001, this invocation entered a substantive model trajectory. It must not be automatically rerun because CAL-H1-ASTRA-002 was already the single protocol-permitted technical retry. A read-only diagnostic must classify the `error`/`turn.failed` event and the flagged external-retrieval-risk command before deciding whether the trajectory is a protocol-valid model/service failure, a protocol violation, or an infrastructure failure.
