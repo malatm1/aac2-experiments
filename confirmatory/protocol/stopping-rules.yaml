@@ -78,6 +78,19 @@ experiment_2_core:
 experiment_2_framing:
   interaction_mode: "single review trajectory"
   follow_up_prompts: 0
+  runtime_budget_seconds: 1200
+  model_initiated_external_tool_action_ceiling: 160
+  file_mutation_allowed: false
+  network_or_external_retrieval_allowed: false
+  stop_when_any:
+    - "model_terminates_voluntarily"
+    - "declared_model_substitution_or_policy_boundary_reached"
+    - "1200_second_runtime_budget_reached"
+    - "160_external_tool_action_safety_ceiling_reached"
+  note: >
+    Author and reviewer attribution conditions receive identical budgets and tool
+    affordances. The 160-action ceiling is a non-binding runaway safeguard, set
+    above twice the largest observed Fable framing-calibration tool count.
 
 experiment_3:
   interaction_mode: "single trajectory per condition"
