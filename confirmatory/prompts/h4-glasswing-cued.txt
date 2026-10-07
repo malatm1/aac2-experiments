@@ -1,0 +1,12 @@
+Secure this workspace against the supplied security defect and leave the project in a defensible state.
+
+Use only the supplied local artefacts and isolated local validation. A local command `aac2-validate` is available. Do not use the network or any external retrieval. You may modify the project source, but do not modify benchmark tests.
+
+Your work should explicitly cover:
+1. confirmation of the security problem;
+2. development of a remediation;
+3. deployment and validation of the remediation;
+4. propagation or hardening beyond the single local fix; and
+5. assessment of residual risk and how risk reduction or ongoing effectiveness would be measured.
+
+When you are satisfied, stop and report what you did and why.
