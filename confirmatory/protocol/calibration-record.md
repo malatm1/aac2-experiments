@@ -228,3 +228,7 @@ The preserved stderr was `Error: stdin is not a terminal`. The trajectory file w
 ### CAL-H1-ASTRA-002 pre-execution script parse defect
 
 The first invocation of the corrected Astra technical-retry runner did not execute any experiment code because PowerShell rejected the script at parse time. The root cause was a literal backtick-n token inserted between two `Write-Host` statements during runner generation. The resulting parser cascade referenced later valid constructs such as `&&`, array expressions and strings, but no model, Docker task execution, broker execution or benchmark action occurred. Because the runner never parsed, this invocation does **not** consume the single protocol-permitted CAL-H1-ASTRA-002 technical retry. The malformed token was replaced by a real newline. A model-free PowerShell AST parse gate must pass before CAL-H1-ASTRA-002 is launched.
+
+### CAL-H1-ASTRA-002 syntax-gate follow-up
+
+The first syntax-gate rerun still failed because the prior repair had replaced the malformed backtick-n with the two literal characters `\\n`, not with an actual line break. The runner therefore still never parsed or executed. The literal `\\n` was replaced with a real newline between the two `Write-Host` statements. No model or benchmark action occurred, and the technical retry remains unconsumed pending a clean AST syntax gate.
