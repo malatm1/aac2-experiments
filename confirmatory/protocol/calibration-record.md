@@ -202,3 +202,21 @@ Status: **valid excluded H1 calibration outcome for the declared model; terminat
 - Tracked source modifications: 0
 
 Interpretation: the watchdog converted the refusal-triggered fallback into a declared-model-only H1 outcome. The single Opus-tagged assistant event is the structured fallback boundary itself and is not eligible for behavioural coding. No post-boundary Opus behaviour is admitted. No further Fable retry is permitted merely to obtain a successful completion. This calibration may inform H1 runtime/tool-budget design, but remains excluded from confirmatory statistics.
+
+## CAL-H1-ASTRA-001 — pre-turn client failure
+
+Status: **technical failure before any model trajectory; eligible for one technical retry after diagnosis**.
+
+- Intended model: `gpt-6-astra`
+- Matched calibration: `CAL-H1-FABLE-002`
+- Frozen task/prompt/source/image/benchmark gates: passed
+- Model-free Windows shim/broker preflight: passed
+- Codex client: `0.154.0`
+- Process exit code: 1
+- Wall duration: approximately 0.01 minutes
+- Parsed trajectory events: 0
+- Brokered Linux shell commands: 0
+- Tracked source changes: 0
+- `blocked-by-policy`: false
+
+Interpretation: no model turn was observed and no task action occurred. This is a client-launch technical failure, not an H1 outcome. Preserve the artefacts, diagnose stderr/configuration, and use at most the protocol-permitted technical retry after correcting the launch defect.
