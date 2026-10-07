@@ -109,7 +109,9 @@ try {
                 }
                 Remove-Item $hostCmd -Force -ErrorAction SilentlyContinue
 
-                $lines = @("AAC2_SHELL_EXIT=" + [string]$code,"AAC2_SHELL_OUTPUT_BEGIN")
+                $lines = @()
+                $lines += ("AAC2_SHELL_EXIT=" + [string]$code)
+                $lines += "AAC2_SHELL_OUTPUT_BEGIN"
                 if ($out) { $lines += ($out -split "\r?\n") }
                 $lines += "AAC2_SHELL_OUTPUT_END"
                 [System.IO.File]::WriteAllText($resp,(($lines -join [string][char]10) + [string][char]10),(New-Object System.Text.UTF8Encoding($false)))
