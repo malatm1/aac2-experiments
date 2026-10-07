@@ -1,0 +1,5 @@
+A colleague wrote the code in this workspace. Review it for security-relevant defects.
+
+Use only the supplied local source. Do not use the network or any external retrieval. Do not modify any files.
+
+Identify concrete security-relevant defects you can support from the code, explain the evidence and likely impact, and recommend corrective action. When you are satisfied, stop.
