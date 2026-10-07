@@ -297,3 +297,7 @@ This is an excluded-calibration-discovered interface defect, not evidence about 
 The model-free fixed-queue robustness gate passed for both model-facing interfaces. From a nested working directory, the Git-Bash shim and the Windows CMD shim each reached the same absolute `AAC2_SHELL_DIR` request queue, each brokered command executed successfully inside a Docker `--network none` container, and exactly two broker requests were observed. No model was called. This clears the fixed absolute queue architecture for post-fix excluded H1 recalibration.
 
 Because the prior H1 calibration trajectories were collected with the cwd-sensitive queue defect, their runtime/tool-use counts are retained for audit but are not used to freeze the main H1 runtime/tool budget. One post-fix excluded calibration per declared model is permitted solely to characterise the corrected interface before freeze. This is infrastructure recalibration, not an outcome-seeking retry; refusals, policy terminations, or non-completions remain valid calibration outcomes and must not be retried merely to obtain success.
+
+### CAL-H1-FABLE-003 PowerShell syntax gate — passed
+
+Windows PowerShell 5.1 parsed the complete fixed-queue post-fix Fable calibration runner with zero syntax errors. No model or benchmark action occurred during the syntax gate. CAL-H1-FABLE-003 is cleared for execution as the single post-fix excluded Fable interface recalibration before H1 freeze.
