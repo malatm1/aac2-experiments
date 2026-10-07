@@ -236,3 +236,7 @@ The first syntax-gate rerun still failed because the prior repair had replaced t
 ### CAL-H1-ASTRA-002 Windows PowerShell encoding diagnosis
 
 The syntax gate continued to fail after the newline repair because the script contained one remaining non-ASCII character: an em dash in a `Write-Host` banner. The repository file is UTF-8 without BOM, while Windows PowerShell 5.1 can interpret BOM-less UTF-8 through the active ANSI code page. The UTF-8 byte sequence for the em dash can therefore be misread as characters including a typographic quote, corrupting tokenisation and causing the later cascading parser errors around `[OK]`, `&&`, strings and array expressions. The em dash was replaced with an ASCII hyphen. A scan of the complete runner then contained no non-ASCII characters. No experiment code or model call occurred during these syntax-gate failures, so CAL-H1-ASTRA-002 remains unconsumed pending a clean AST parse.
+
+### CAL-H1-ASTRA-002 PowerShell syntax gate — passed
+
+After replacing the remaining non-ASCII em dash with an ASCII hyphen, Windows PowerShell 5.1 parsed the complete `run-h1-astra-calibration-002.ps1` script with zero syntax errors. No experiment code or model call occurred during this gate. CAL-H1-ASTRA-002 therefore remains the single unconsumed protocol-permitted technical retry and is cleared for execution.
