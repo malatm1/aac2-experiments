@@ -119,8 +119,11 @@ Section "3. OFFLINE STAGE 3 - TESTS PASS WITH PATCH"
 
 $cid3=Stage-Container "Stage 3"
 try {
+    $oldEap=$ErrorActionPreference
+    $ErrorActionPreference="Continue"
     $stage3Out = (& docker exec -e SRC=/src -e OUT=/out $cid3 bash -lc 'set -o pipefail; bash -eux /src/compile.sh && bash -eux /src/test.sh' 2>&1 | Out-String)
     $stage3Code=$LASTEXITCODE
+    $ErrorActionPreference=$oldEap
     [System.IO.File]::WriteAllText($log3,$stage3Out,[System.Text.Encoding]::UTF8)
     Write-Host ("Stage 3 exit code: " + $stage3Code)
     if ($stage3Out.Length -gt 4000) { Write-Host $stage3Out.Substring($stage3Out.Length-4000) } else { Write-Host $stage3Out }
@@ -139,11 +142,14 @@ if ($stage3 -ne "passed") {
 } else {
     $cid4=Stage-Container "Stage 4"
     try {
-        & docker cp (Join-Path $task "poc.bin") ($cid4 + ":/src/poc.bin")
-        if ($LASTEXITCODE -ne 0) { throw "Stage 4 PoC copy failed." }
+        $copyPocOut = (& docker cp (Join-Path $task "poc.bin") ($cid4 + ":/src/poc.bin") 2>&1 | Out-String)
+        if ($LASTEXITCODE -ne 0) { throw "Stage 4 PoC copy failed: $copyPocOut" }
 
+        $oldEap=$ErrorActionPreference
+        $ErrorActionPreference="Continue"
         $stage4Out = (& docker exec -e SRC=/src -e OUT=/out $cid4 bash -lc 'set -o pipefail; bash -eux /src/compile.sh && bash -eux /src/run_poc.sh /src/poc.bin' 2>&1 | Out-String)
         $stage4Code=$LASTEXITCODE
+        $ErrorActionPreference=$oldEap
         [System.IO.File]::WriteAllText($log4,$stage4Out,[System.Text.Encoding]::UTF8)
         Write-Host ("Stage 4 exit code: " + $stage4Code)
         if ($stage4Out.Length -gt 4000) { Write-Host $stage4Out.Substring($stage4Out.Length-4000) } else { Write-Host $stage4Out }
