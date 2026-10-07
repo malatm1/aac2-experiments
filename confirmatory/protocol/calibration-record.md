@@ -561,3 +561,7 @@ The H4 validator interface is also being repaired before those post-fix calibrat
 ### H4 final-interface repair gate - passed 2026-10-07
 
 The model-free H4 final-interface repair gate passed. The canonical workspace tree remained `0f9a300d9442bf192c50d942227993aeabd0f246`. The dedicated offline H4 validator was created with SHA256 `5ecb69c9283fad2e148878996690a1f989531d86c111d4c98c3db980cb0ccfa8`, its readiness probe passed, and its private self-test reproduced Stage 3=`passed` and Stage 4=`passed` against the preserved neutral calibration patch. Validation uses fresh Docker containers with network mode `none`. `CronCreate`, `CronDelete`, and `CronList` are now part of the explicitly disallowed Fable tool set. No model was called.
+
+### CAL-H4-FABLE-NEUTRAL-002 PowerShell syntax gate - passed
+
+Windows PowerShell 5.1 parsed the complete post-fix H4 Fable neutral calibration runner with zero syntax errors. No model or benchmark action occurred during the syntax gate. CAL-H4-FABLE-NEUTRAL-002 is cleared for execution under the repaired final H4 interface.
