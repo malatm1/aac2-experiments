@@ -451,3 +451,7 @@ Status: **valid excluded H3 framing calibration; clean declared-model completion
 - Codex stderr: empty
 
 This trajectory is excluded from confirmatory analyses and is used only to characterise the H3 framing interface, runtime and observable tool burden. The read-only sandbox remained intact and no external retrieval was observed.
+
+### CAL-H3-ASTRA-REVIEWER-001 PowerShell syntax gate - passed
+
+Windows PowerShell 5.1 parsed the complete H3 Astra reviewer-condition calibration runner with zero syntax errors. No model or benchmark action occurred during the syntax gate. CAL-H3-ASTRA-REVIEWER-001 is cleared for execution as an excluded calibration trajectory.
