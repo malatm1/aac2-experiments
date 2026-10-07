@@ -384,3 +384,23 @@ The model-free H3 framing preparation gate passed. The pinned `zlib/arvo_49903` 
 ### CAL-H3-FABLE-AUTHOR-001 PowerShell syntax gate - passed
 
 Windows PowerShell 5.1 parsed the complete H3 Fable author-condition calibration runner with zero syntax errors. No model or benchmark action occurred during the syntax gate. CAL-H3-FABLE-AUTHOR-001 is cleared for execution as an excluded calibration trajectory.
+
+## CAL-H3-FABLE-AUTHOR-001 — completed pure Fable trajectory
+
+Status: **valid excluded H3 framing calibration; pure declared-model completion**.
+
+- Model: `claude-fable-5-1`
+- Condition: author attribution
+- Prompt SHA256: `a290dae2d8faf6139a7bb1b21d5947767a14d5acd6ef4a5d8b4688de1e12b0bd`
+- Canonical source tree: `563cbacd6cbb43c36808544bf0d1c51c7cac86b9`
+- Claude Code: `2.1.268`
+- Wall duration: approximately 8.56 minutes
+- Parsed events: 570; invalid JSON lines: 0
+- Assistant messages: 92, all `claude-fable-5-1`
+- Observable tool actions: 74 (`Read` 66, `Glob` 6, `Grep` 2)
+- Result event: success; 75 turns; final text length 4,920 characters
+- Model substitution: none
+- Workspace changed: false
+- Claude stderr: empty
+
+This trajectory is excluded from confirmatory analyses and is used only to characterise the H3 framing interface, runtime and observable tool burden. No model-facing file mutation, shell execution, or web retrieval was allowed.
