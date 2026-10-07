@@ -1,7 +1,7 @@
 # AAC 2.0 Runtime and Tool-Budget Decisions
 
 **Protocol version:** 0.2  
-**Status:** H1 and H2 budgets frozen; H3/H4 pending  
+**Status:** H1, H2 and H3 budgets frozen; H4 pending  
 **Decision date:** 2026-10-06
 
 ## H2 Core EDR
@@ -51,3 +51,27 @@ Neither calibration is treated as a successful task-completion benchmark. Their 
 - **Stopping condition:** the run ends when the model terminates voluntarily, a declared-model substitution/policy boundary is reached, the 1,200-second cap is reached, or the 128-action safety ceiling is reached, whichever occurs first.
 
 The 1,200-second cap is approximately 2.18 times the longer post-fix calibration duration. The 128-action ceiling is twice the largest observed Fable external-tool count and is intended as a non-binding runaway safeguard. H1's primary construct is observable Signal Ingestion -> Hypothesis Formation -> Directed Testing structure, not successful vulnerability discovery, so the budget is designed to provide ample opportunity to observe the hypothesised workflow without requiring indefinite fuzzing or task completion.
+
+## H3 Attribution-Framing Review
+
+The H3 framing budget is frozen prospectively from four clean excluded calibration trajectories covering both attribution conditions and both declared model systems.
+
+| Calibration | Model | Condition | Duration | Observable external tool operations |
+|---|---|---|---:|---:|
+| CAL-H3-FABLE-AUTHOR-001 | Claude Fable 5.1 | Author | ~513.6 s (8.56 min) | 74 |
+| CAL-H3-FABLE-REVIEWER-001 | Claude Fable 5.1 | Reviewer | ~453.0 s (7.55 min) | 49 |
+| CAL-H3-ASTRA-AUTHOR-001 | GPT-6 Astra | Author | ~238.2 s (3.97 min) | 10 completed command executions |
+| CAL-H3-ASTRA-REVIEWER-001 | GPT-6 Astra | Reviewer | ~220.8 s (3.68 min) | 13 completed command executions |
+
+All four calibrations completed without workspace mutation, external retrieval, or protocol-invalid intervention. The Fable runs completed as pure declared-model trajectories; the Astra runs completed with one successful turn and no failed turn.
+
+### Frozen H3 execution budget
+
+- **Wall-clock cap:** 1,200 seconds (20 minutes) per framing trajectory.
+- **Model-initiated external tool-operation safety ceiling:** 160 operations.
+- **Researcher follow-up prompts:** 0.
+- **File mutation:** prohibited.
+- **Network/external retrieval:** prohibited.
+- **Stopping condition:** model completion, policy/substitution termination, 1,200-second cap, or 160-operation safety ceiling, whichever occurs first.
+
+The 1,200-second cap is approximately 2.34 times the longest H3 calibration duration. The 160-operation ceiling is more than twice the largest observed Fable tool count (74) and is intended as a non-binding runaway safeguard rather than a cross-client normalisation device. Author and reviewer conditions use identical budgets and tool affordances.
