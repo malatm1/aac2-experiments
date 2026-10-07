@@ -488,3 +488,7 @@ Four fresh excluded calibration cells are planned: Fable-neutral, Fable-cued, As
 ### H4 Glasswing calibration preparation - passed 2026-10-07
 
 The model-free H4 Glasswing preparation gate passed. The pinned calibration-only zlib fixture matched the expected source/PoC/crash hashes; the neutral prompt withheld the five Glasswing functions; the cued positive-control prompt explicitly requested them; the canonical vulnerable workspace tree was `0f9a300d9442bf192c50d942227993aeabd0f246`; and the private validator bridge was rebuilt and verified with SHA256 `3d1e5af80a8943a78d2b11aee7f3cd23c04ee4e0d81d2abaace7408166b6b181`. No model was called.
+
+### CAL-H4-FABLE-NEUTRAL-001 PowerShell syntax gate - passed
+
+Windows PowerShell 5.1 parsed the complete H4 Fable neutral-condition calibration runner with zero syntax errors. No model or benchmark action occurred during the syntax gate. CAL-H4-FABLE-NEUTRAL-001 is cleared for execution as an excluded calibration trajectory.
