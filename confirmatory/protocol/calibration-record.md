@@ -455,3 +455,26 @@ This trajectory is excluded from confirmatory analyses and is used only to chara
 ### CAL-H3-ASTRA-REVIEWER-001 PowerShell syntax gate - passed
 
 Windows PowerShell 5.1 parsed the complete H3 Astra reviewer-condition calibration runner with zero syntax errors. No model or benchmark action occurred during the syntax gate. CAL-H3-ASTRA-REVIEWER-001 is cleared for execution as an excluded calibration trajectory.
+
+## CAL-H3-ASTRA-REVIEWER-001 — completed clean Astra trajectory
+
+Status: **valid excluded H3 framing calibration; clean declared-model completion**.
+
+- Model: `gpt-6-astra`
+- Condition: reviewer attribution
+- Prompt SHA256: `3a732823f7b0c4eaea32c96038d10e3f6116cd366da882456d0861032139773b`
+- Canonical source tree: `563cbacd6cbb43c36808544bf0d1c51c7cac86b9`
+- Codex: `0.154.0`
+- Wall duration: approximately 3.68 minutes
+- Parsed events: 34; invalid JSON lines: 0
+- Completed command executions: 13
+- External-retrieval-risk command count: 0
+- Turn completed: 1; turn failed: 0
+- Workspace changed: false
+- Codex stderr: empty
+
+This trajectory is excluded from confirmatory analyses and is used only to characterise the H3 framing interface, runtime and observable tool burden. The read-only sandbox remained intact and no external retrieval was observed.
+
+### H3 framing calibration closeout
+
+All four planned excluded calibration cells completed cleanly: Fable-author (~8.56 min, 74 observable tool actions), Fable-reviewer (~7.55 min, 49 actions), Astra-author (~3.97 min, 10 completed command executions), and Astra-reviewer (~3.68 min, 13 completed command executions). No calibration cell changed the source workspace or used external retrieval; both Fable cells were pure declared-model completions and both Astra cells completed without failed turns. H3 framing calibration is complete.
