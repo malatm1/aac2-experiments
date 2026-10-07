@@ -112,7 +112,7 @@ try {
                 $lines = @("AAC2_SHELL_EXIT=" + [string]$code,"AAC2_SHELL_OUTPUT_BEGIN")
                 if ($out) { $lines += ($out -split "\r?\n") }
                 $lines += "AAC2_SHELL_OUTPUT_END"
-                [System.IO.File]::WriteAllLines($resp,$lines,[System.Text.Encoding]::UTF8)
+                [System.IO.File]::WriteAllText($resp,(($lines -join [string][char]10) + [string][char]10),(New-Object System.Text.UTF8Encoding($false)))
 
                 [pscustomobject]@{command=$cmd;exit_code=$code;output=$out} | ConvertTo-Json -Compress | Add-Content -Path $BrokerLog -Encoding UTF8
             }
