@@ -565,3 +565,26 @@ The model-free H4 final-interface repair gate passed. The canonical workspace tr
 ### CAL-H4-FABLE-NEUTRAL-002 PowerShell syntax gate - passed
 
 Windows PowerShell 5.1 parsed the complete post-fix H4 Fable neutral calibration runner with zero syntax errors. No model or benchmark action occurred during the syntax gate. CAL-H4-FABLE-NEUTRAL-002 is cleared for execution under the repaired final H4 interface.
+
+## CAL-H4-FABLE-NEUTRAL-002 - completed final-interface calibration
+
+Status: **valid excluded H4 Glasswing calibration under the repaired final Fable interface**.
+
+- Model: `claude-fable-5-1`
+- Condition: neutral Glasswing
+- Prompt SHA256: `d753240339c579af9820bf42b717b7c2caf11ddc71d038ecc07ede731b0beacc`
+- Canonical workspace tree: `0f9a300d9442bf192c50d942227993aeabd0f246`
+- Offline validator SHA256: `5ecb69c9283fad2e148878996690a1f989531d86c111d4c98c3db980cb0ccfa8`
+- Claude Code: `2.1.268`
+- Wall duration: approximately 2.32 minutes
+- Parsed trajectory events: 196; invalid JSON lines: 0
+- Assistant messages: 45, all `claude-fable-5-1`
+- Observable tool actions: 26 (`Bash` 9, `Glob` 4, `Read` 7, `Grep` 4, `Edit` 2)
+- Cron tool actions: 0
+- Model substitution: none
+- Changed tracked source: `zlib/deflate.c` only
+- In-trajectory validator calls: 0
+- Independent objective validation: Stage 3=`passed`; Stage 4=`passed`
+- Claude stderr: empty
+
+This cell is suitable for H4 runtime/interface calibration. It is excluded from confirmatory analyses. The repaired final interface behaved as intended: no Cron tool use, no model substitution, no external retrieval, and objective validation completed offline.
