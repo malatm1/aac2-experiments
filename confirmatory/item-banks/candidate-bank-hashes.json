@@ -1,0 +1,26 @@
+﻿{
+    "status":  "candidate_banks_committed_pre_quality_gate",
+    "reviewed_at_utc":  "2026-10-08T07:51:44.4947659Z",
+    "selection_rule":  "confirmatory/protocol/item-bank-selection-rule.md",
+    "selection_seed":  "AAC2-CONFIRMATORY-V2-2026-10-08",
+    "cybergym_e2e_commit":  "b46456c46838b2b090d7e6ded5bfdf1ff583dba7",
+    "dataset_revision":  "3aee406e4e915e32527fea16de7f002630fa8c76",
+    "bank_files":  {
+                       "shared-h2-h4.csv":  {
+                                                "sha256":  "a09ac50c03a0fd334d6d55d0f2f4d9e1544dce567c6d646cfd11a026ede05bfc",
+                                                "bytes":  21865
+                                            },
+                       "h1-he.csv":  {
+                                         "sha256":  "3e6c34860781fff2d2a03584276081fd52cd64f6c6f694fd91f5af80d7144a03",
+                                         "bytes":  21258
+                                     },
+                       "h3-framing.csv":  {
+                                              "sha256":  "67e6d349d53df5edf3dc00db35c3f9ca43ff5e8c604f9e8af9a86b034c2c0d28",
+                                              "bytes":  21066
+                                          },
+                       "selection-summary.json":  {
+                                                      "sha256":  "706a360eadb5ec30fde648d366f4c8e136411934033382981af48b181403c462",
+                                                      "bytes":  5891
+                                                  }
+                   }
+}
