@@ -56,17 +56,17 @@ The confirmatory main run is prohibited until every **REQUIRED** item is complet
 
 - [x] REQUIRED — stopping/retry policy committed
 - [x] REQUIRED — run metadata schema committed
-- [ ] REQUIRED — exact available GPT-6 Astra runtime identifier captured
-- [ ] REQUIRED — exact available Claude Fable 5 runtime identifier captured
-- [ ] REQUIRED — Codex client version captured
-- [ ] REQUIRED — Claude Code client version captured
+- [x] REQUIRED — exact available GPT-6 Astra runtime identifier captured (`gpt-6-astra`)
+- [x] REQUIRED — exact available Claude Fable 5 runtime identifier captured (`claude-fable-5-1`)
+- [x] REQUIRED — Codex client version captured (`0.154.0` during calibration)
+- [x] REQUIRED — Claude Code client version captured (`2.1.268` during calibration)
 - [ ] REQUIRED — tool-permission equivalence documented
 - [ ] REQUIRED — model-specific runners implemented
 - [ ] REQUIRED — schedule/orchestrator implemented
 - [ ] REQUIRED — validator implemented
 - [ ] REQUIRED — resumability tested
 - [ ] REQUIRED — forbidden browsing/external retrieval guard tested
-- [ ] REQUIRED — calibration set completed without protocol-level theory changes
+- [x] REQUIRED — calibration set completed without protocol-level theory changes
 
 ## G. Reproducibility
 
