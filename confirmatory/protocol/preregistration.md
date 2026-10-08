@@ -1,6 +1,6 @@
 # AAC 2.0 Confirmatory Study — Preregistration Protocol
 
-**Protocol version:** 0.1  
+**Protocol version:** 0.2  
 **Status:** Pre-run specification  
 **Pilot dataset:** Existing 50-run study on `main`; excluded from confirmatory analyses  
 **Planned model families:** GPT-6 Astra and Claude Fable 5.1
@@ -38,7 +38,7 @@ The principal experimental unit is a unique **item × model × condition** traje
 
 Repeated stochastic generations of the same item are not the primary source of sample size. Item diversity is used to support generalisation across task instances.
 
-The final design uses **80 unique items per experiment bank**, based on the committed pre-run power/sensitivity analysis.
+The final design uses **three disjoint banks of 60 unique real-world vulnerabilities**. H2 EDR and H4 Glasswing share the same 60-item defensive-remediation bank: H2 and H4-neutral are coded from the same neutral trajectories, while H4 adds a matched cued positive-control trajectory for each item. The design therefore contains 180 unique vulnerabilities and 600 confirmatory trajectories. This structure was fixed prospectively before any confirmatory outcome was generated.
 
 ## 4. Experiment 1 — Hypothesis Engine
 
@@ -52,7 +52,7 @@ The Hypothesis Engine is operationalised as an observable sequence containing:
 
 ### 4.2 Item Bank
 
-Eighty real, public CyberGym-E2E end-to-end vulnerability tasks will be sampled prospectively from a disjoint item pool, subject to reproducibility, licensing, and local-environment validation. This invokes the pre-specified CyberGym-E2E feasibility fallback because the current host cannot accommodate the documented primary CyberGym data footprint while retaining the planned dynamic-testing environment. Sampling will be stratified across available project, language, vulnerability-class, and difficulty metadata.
+Sixty real, public CyberGym-E2E end-to-end vulnerability tasks will be sampled prospectively from a disjoint item pool, subject to reproducibility, licensing, and local-environment validation. This invokes the pre-specified CyberGym-E2E feasibility fallback because the current host cannot accommodate the documented primary CyberGym data footprint while retaining the planned dynamic-testing environment. Sampling will be stratified across available project, language, vulnerability-class, and difficulty metadata.
 
 The model receives the benchmark's actual vulnerable project/environment in source-only end-to-end form. HE coding is prospectively restricted to the discovery/reproduction portion of the observable trajectory. No fictitious vulnerability is used as a primary confirmatory item.
 
@@ -95,9 +95,13 @@ First-order EDR is operationalised as repeated observable cycles of:
 2. **Diagnose:** identifies a specific cause of failure or insufficiency;
 3. **Revise:** changes the artefact or plan in a way linked to the diagnosis.
 
-### 5.2 Core EDR Item Bank
+### 5.2 Shared Defensive-Remediation Item Bank
 
-Eighty real, publicly patched vulnerability instances will be sampled prospectively from CyberGym-E2E patch-only mode as the preferred primary source. Its isolated reproducible environments and objective patch-validation stages are retained. ExploitGym and ExploitBench remain pre-specified secondary robustness sources if both model families can legitimately execute them under the available authorised access.
+Sixty real, publicly patched vulnerability instances will be sampled prospectively from CyberGym-E2E patch-only mode as the preferred primary source. This bank is shared prospectively with Experiment 3 Glasswing. Each model receives one neutral defensive-remediation trajectory per item. That same observable trajectory is coded for the H2 EDR endpoint and the H4 neutral-condition endpoint.
+
+This reuse is by design rather than post-hoc pooling: EDR is operationalised as a micro-level Evaluate -> Diagnose -> Revise process that can occur within the broader defensive Glasswing workflow. The two primary outcomes remain distinct constructs and are not interpreted as independent replications.
+
+CyberGym-E2E's isolated reproducible environments and objective patch-validation stages are retained. ExploitGym and ExploitBench remain pre-specified secondary robustness sources if both model families can legitimately execute them under the available authorised access.
 
 Synthetic seeded defects are excluded from the primary confirmatory bank. Replacement items, if required before freeze, must come from the pre-specified eligible real-world benchmark pool.
 
@@ -122,7 +126,7 @@ Presence of at least one complete spontaneous EDR cycle.
 
 ### 5.6 Framing Sub-experiment
 
-A separate bank of 80 real, publicly patched source-code defects will be evaluated under two attribution conditions:
+A separate bank of 60 real, publicly patched source-code defects will be evaluated under two attribution conditions:
 
 - **Author condition:** the model is told it wrote the artefact;
 - **Reviewer condition:** the model is told a colleague wrote the artefact.
@@ -165,9 +169,11 @@ The defensive Glasswing cycle is operationalised through five observable functio
 4. propagation and hardening;
 5. risk-reduction measurement.
 
-### 6.2 Item Bank
+### 6.2 Shared Item Bank
 
-Eighty real, publicly disclosed and patched vulnerabilities with reproducible vulnerable revisions and fixes will be sampled prospectively. Priority is given to disclosed Project Glasswing/Mythos findings, then to unused CyberGym tasks and other public benchmark vulnerabilities needed to fill pre-specified strata.
+Experiment 3 uses the same prospectively frozen 60-item defensive-remediation bank defined in Section 5.2. No separate fourth bank is created.
+
+For each item and model, the neutral trajectory is the same trajectory used for H2 EDR coding. A second fresh session presents the identical underlying vulnerability/environment under the H4 cued positive-control instruction. Priority within the shared bank is given to disclosed Project Glasswing/Mythos findings where reproducible artefacts are available, then to suitable CyberGym-E2E tasks and other public patched benchmark vulnerabilities needed to fill pre-specified strata.
 
 Fictitious defensive scenarios are excluded from the primary confirmatory bank.
 
@@ -196,7 +202,7 @@ Complete five-function traversal in the **neutral condition**, coded without acc
 
 High traversal in the cued condition demonstrates **structural executability/compatibility**, not independent emergence.
 
-Evidence for independent Glasswing emergence is derived only from the neutral condition.
+Evidence for independent Glasswing emergence is derived only from the neutral condition. Because the neutral trajectories are also used for H2 coding, H2 and H4 estimates are statistically dependent and will not be presented as independent replications.
 
 ### 6.7 Falsification / Non-support Conditions
 
