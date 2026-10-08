@@ -17,3 +17,10 @@ The corresponding selection summary SHA256 is `706a360eadb5ec30fde648d366f4c8e13
 All 180 task IDs are distinct across banks. The calibration-exposed projects `zlib`, `arrow`, and `kamailio` are excluded. Candidate selection maximises project diversity and does not use model outcomes.
 
 These files are not yet the final frozen item banks. Each selected item must still pass the pre-freeze metadata/provenance, hydration, image-pinning, reproducibility, safety/isolation, hashing, hidden-target, duplicate/similarity, and paired-condition quality gates defined in the protocol.
+
+## Quality-gate status
+
+- Metadata quality gate: passed for all 180 candidate items on 2026-10-08.
+- Metadata failures: 0.
+- Resource-size flags: 7 archives >250 MiB, 3 >500 MiB, 1 >750 MiB; these are planning flags only and not exclusions.
+- Next gate: controlled asset hydration and hashing, beginning with the shared H2/H4 bank.
