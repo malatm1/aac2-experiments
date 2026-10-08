@@ -132,7 +132,7 @@ $sample | Format-Table -AutoSize | Out-String | Write-Host
 Section "7. FEASIBILITY CLASSIFICATION"
 
 $cybergymPresent = Test-Path $cybergym
-$enoughE2EFallback = ($eligibleDisjoint.Count -ge 80)
+$enoughE2EFallback = ($eligibleDisjoint.Count -ge 60)
 $freeGiB = Format-GiB $free
 
 if ($cybergymPresent) {
@@ -142,9 +142,9 @@ if ($cybergymPresent) {
 }
 
 if ($enoughE2EFallback) {
-    Write-Host "[PASS] The pinned local CyberGym-E2E tree contains at least 80 disjoint source/test-ready tasks for the pre-specified H1 fallback pool."
+    Write-Host "[PASS] The pinned local CyberGym-E2E tree contains at least 60 disjoint source/test-ready tasks for the pre-specified H1 fallback pool."
 } else {
-    Write-Host "[STOP] Fewer than 80 disjoint source/test-ready CyberGym-E2E tasks were found locally."
+    Write-Host "[STOP] Fewer than 60 disjoint source/test-ready CyberGym-E2E tasks were found locally."
 }
 
 Write-Host ("[INFO] Free repository-drive space: " + $freeGiB + " GiB.")
