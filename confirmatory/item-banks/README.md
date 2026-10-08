@@ -24,3 +24,5 @@ These files are not yet the final frozen item banks. Each selected item must sti
 - Metadata failures: 0.
 - Resource-size flags: 7 archives >250 MiB, 3 >500 MiB, 1 >750 MiB; these are planning flags only and not exclusions.
 - Next gate: controlled asset hydration and hashing, beginning with the shared H2/H4 bank.
+- Shared H2/H4 asset hydration: passed for all 60 items; hydrated artefacts are locally hashed and no model was called.
+- Shared H2/H4 image pinning: passed; 35 unique image references resolved to immutable digests and all 60 tasks mapped to pinned `linux/amd64` images.
