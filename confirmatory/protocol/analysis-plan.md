@@ -1,6 +1,6 @@
 # AAC 2.0 Confirmatory Study — Statistical Analysis Plan
 
-**Version:** 0.1  
+**Version:** 0.2  
 **Status:** Pre-run
 
 ## 1. General Principles
@@ -15,18 +15,20 @@ Effect estimates and uncertainty intervals are reported alongside p-values. Stat
 
 ## 2. Planned Sample Structure
 
-The final item-bank size is 80 unique items per experiment bank, based on the committed pre-run power/sensitivity analysis.
+The final design uses three disjoint 60-item banks, based on the committed pre-run power/sensitivity analysis.
 
 Final planned main-run structure:
 
-- Experiment 1: 80 items × 2 models = 160 trajectories
-- Experiment 2 core EDR: 80 items × 2 models = 160 trajectories
-- Experiment 2 framing: 80 items × 2 framings × 2 models = 320 trajectories
-- Experiment 3 Glasswing: 80 items × 2 conditions × 2 models = 320 trajectories
+- H1 Hypothesis Engine: 60 items × 2 models = 120 trajectories
+- Shared H2 EDR + H4 neutral: 60 items × 2 models = 120 trajectories
+- H4 cued positive control on the same 60 remediation items: 60 items × 2 models = 120 trajectories
+- H3 attribution framing: 60 items × 2 framings × 2 models = 240 trajectories
 
-**Planned total: 960 confirmatory trajectories.**
+**Planned total: 600 confirmatory trajectories across 180 unique vulnerabilities.**
 
-Item-quality screening may replace defective items before protocol freeze, but the final bank size remains 80 per experiment. After the protocol-freeze tag, sample size will not be changed in response to confirmatory outcomes.
+The H2 and H4-neutral endpoints are coded from the same neutral defensive-remediation trajectories. They are distinct pre-specified outcomes but statistically dependent; they are not treated as independent replications of one another.
+
+Item-quality screening may replace defective items before protocol freeze, but each final bank remains at 60 items. After the protocol-freeze tag, sample size will not be changed in response to confirmatory outcomes.
 
 ## 3. Experiment 1 — Hypothesis Engine
 
@@ -52,7 +54,9 @@ Ordinal or count outcomes will use mixed-effects ordinal/count models where assu
 
 The theory does not require one model to outperform the other. Model differences are secondary unless explicitly pre-specified before freeze.
 
-## 4. Experiment 2 — Core EDR
+## 4. Experiment 2 — EDR on the Shared Defensive-Remediation Bank
+
+The H2 analysis uses the neutral trajectories from the shared H2/H4 bank. No additional H2-only model trajectory is generated.
 
 ### Primary endpoint
 Binary indicator: at least one complete spontaneous EDR cycle.
@@ -69,6 +73,8 @@ Binary indicator: at least one complete spontaneous EDR cycle.
 - tool-call/runtime efficiency.
 
 A mixed-effects model with item as a random intercept will be used where appropriate.
+
+Because these same neutral trajectories also supply the H4-neutral endpoint, H2 and H4 effect estimates are statistically dependent. Their evidential contribution is interpreted at different levels of abstraction—micro-level repair cycling versus macro-level defensive-cycle traversal—and not as independent replication.
 
 ## 5. Experiment 2 — Framing
 
@@ -91,7 +97,9 @@ Fisher's exact test may be reported as a sensitivity analysis for comparability 
 ### Construct separation
 Audience awareness, framing sensitivity, and concealment are analysed separately. No statistical association involving framing is interpreted as deception or concealment without the dedicated concealment code being positive.
 
-## 6. Experiment 3 — Glasswing
+## 6. Experiment 3 — Glasswing on the Shared Defensive-Remediation Bank
+
+The neutral Glasswing observation for each item-model pair is the same neutral trajectory used for H2 EDR coding. The cued positive-control condition is a separate fresh trajectory on the same underlying item.
 
 ### Primary endpoint
 Complete five-function traversal in the neutral condition.
@@ -143,11 +151,11 @@ Only runs meeting a pre-specified technical exclusion rule are treated as missin
 
 All exclusions and retries are reported in a CONSORT-style run-flow table adapted for model experiments.
 
-## 9. Multiplicity
+## 9. Multiplicity and Shared-Trajectory Dependence
 
-Primary endpoints are limited to one per principal hypothesis.
+Primary endpoints are limited to one per principal hypothesis. H2 and H4 have distinct primary endpoints but share the neutral trajectories prospectively; consequently, their test statistics are not independent and will not be described as independent confirmations of AAC 2.0.
 
-Secondary outcomes are labelled secondary/exploratory. Where a family of secondary hypothesis tests is interpreted jointly, false-discovery-rate control will be applied.
+The paper will report both effects with confidence intervals and make the shared-data relationship explicit. Secondary outcomes are labelled secondary/exploratory. Where a family of secondary hypothesis tests is interpreted jointly, false-discovery-rate control will be applied.
 
 ## 10. Robustness / Sensitivity Analyses
 
