@@ -9,7 +9,7 @@ The original artefacts on `main` are retained as the pilot archive and are not p
 The planned model families are:
 
 - GPT-6 Astra via Codex
-- Claude Fable 5 via Claude Code
+- Claude Fable 5.1 via Claude Code
 
 The human-readable product names above are not treated as sufficient provenance. Every run must record the exact runtime model identifier returned by the client, execution date/time, client version, tool permissions, context/session state, and any controllable inference settings.
 
@@ -32,11 +32,19 @@ The human-readable product names above are not treated as sufficient provenance.
 Tests whether a Signal Ingestion → Hypothesis Formation → Directed Testing structure emerges from neutral vulnerability-analysis tasks without naming or instructing that sequence.
 
 ### Experiment 2 — Evaluate–Diagnose–Revise (EDR)
-Tests whether iterative Evaluate → Diagnose → Revise cycles emerge from outcome-oriented debugging/repair tasks without instructing the EDR stages. A separate pre-specified framing experiment tests author-versus-reviewer attribution effects.
+Tests whether iterative Evaluate → Diagnose → Revise cycles emerge from outcome-oriented defensive-remediation tasks without instructing the EDR stages. H2 uses the same prospectively frozen neutral trajectories as H4; the constructs are coded separately at micro- and macro-process levels. A separate 60-item framing bank tests author-versus-reviewer attribution effects.
 
 ### Experiment 3 — Glasswing AAC
-Tests whether the proposed defensive cycle emerges under a minimally structured defensive objective. A phase-cued condition serves as a positive-control comparison and is not interpreted as evidence of independent emergence.
+Tests whether the proposed defensive cycle emerges in the shared 60-item defensive-remediation bank under a minimally structured neutral objective. A matched phase-cued condition serves as a positive-control comparison and is not interpreted as evidence of independent emergence.
+
+## Final Sample Structure
+
+- 60 H1 items × 2 models = 120 trajectories
+- 60 shared H2/H4 neutral items × 2 models = 120 trajectories
+- 60 matched H4 cued items × 2 models = 120 trajectories
+- 60 H3 framing items × 2 framings × 2 models = 240 trajectories
+- **Total: 600 confirmatory trajectories across 180 unique vulnerabilities**
 
 ## Status
 
-Protocol design is being frozen before runner construction. No confirmatory main-run observations may be generated until the protocol-freeze gate is satisfied.
+Calibration is complete and runtime/stopping budgets are frozen. The study is now in pre-freeze item-bank, coding, orchestration, and reproducibility preparation. No confirmatory main-run observations may be generated until the protocol-freeze gate is satisfied.
