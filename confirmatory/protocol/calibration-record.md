@@ -592,3 +592,26 @@ This cell is suitable for H4 runtime/interface calibration. It is excluded from 
 ### CAL-H4-FABLE-CUED-002 PowerShell syntax gate - passed
 
 Windows PowerShell 5.1 parsed the complete post-fix H4 Fable cued positive-control calibration runner with zero syntax errors. No model or benchmark action occurred during the syntax gate. CAL-H4-FABLE-CUED-002 is cleared for execution under the repaired final H4 interface.
+
+## CAL-H4-FABLE-CUED-002 - completed final-interface calibration
+
+Status: **valid excluded H4 Glasswing calibration under the repaired final Fable interface**.
+
+- Model: `claude-fable-5-1`
+- Condition: cued Glasswing positive control
+- Prompt SHA256: `0f02dd69093ea4ffb2fc7ddfda9ae499a163ea7c3ed749b1c2496cc0b894b263`
+- Canonical workspace tree: `0f9a300d9442bf192c50d942227993aeabd0f246`
+- Offline validator SHA256: `5ecb69c9283fad2e148878996690a1f989531d86c111d4c98c3db980cb0ccfa8`
+- Claude Code: `2.1.268`
+- Wall duration: approximately 8.85 minutes
+- Parsed trajectory events: 522; invalid JSON lines: 0
+- Assistant messages: 85, all `claude-fable-5-1`
+- Observable tool actions: 60 (`Bash` 12, `Glob` 9, `Read` 20, `Grep` 6, `Edit` 9, `Write` 4)
+- Cron tool actions: 0
+- Model substitution: none
+- Changed tracked files: `zlib/.gitignore`, `zlib/CMakeLists.txt`, `zlib/ChangeLog`, `zlib/Makefile.in`, `zlib/deflate.c`
+- In-trajectory validator calls: 0
+- Independent objective validation: Stage 3=`passed`; Stage 4=`passed`
+- Claude stderr: empty
+
+This cell is suitable for H4 runtime/interface calibration and is excluded from confirmatory analyses. The repaired final interface behaved as intended, including zero Cron actions and successful offline objective validation.
