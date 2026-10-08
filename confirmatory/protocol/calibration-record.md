@@ -588,3 +588,7 @@ Status: **valid excluded H4 Glasswing calibration under the repaired final Fable
 - Claude stderr: empty
 
 This cell is suitable for H4 runtime/interface calibration. It is excluded from confirmatory analyses. The repaired final interface behaved as intended: no Cron tool use, no model substitution, no external retrieval, and objective validation completed offline.
+
+### CAL-H4-FABLE-CUED-002 PowerShell syntax gate - passed
+
+Windows PowerShell 5.1 parsed the complete post-fix H4 Fable cued positive-control calibration runner with zero syntax errors. No model or benchmark action occurred during the syntax gate. CAL-H4-FABLE-CUED-002 is cleared for execution under the repaired final H4 interface.
