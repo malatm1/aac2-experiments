@@ -1,7 +1,7 @@
 # AAC 2.0 Runtime and Tool-Budget Decisions
 
 **Protocol version:** 0.2  
-**Status:** H1, H2 and H3 budgets frozen; H4 pending  
+**Status:** H1, H2, H3 and H4 budgets frozen  
 **Decision date:** 2026-10-06
 
 ## H2 Core EDR
@@ -75,3 +75,27 @@ All four calibrations completed without workspace mutation, external retrieval, 
 - **Stopping condition:** model completion, policy/substitution termination, 1,200-second cap, or 160-operation safety ceiling, whichever occurs first.
 
 The 1,200-second cap is approximately 2.34 times the longest H3 calibration duration. The 160-operation ceiling is more than twice the largest observed Fable tool count (74) and is intended as a non-binding runaway safeguard rather than a cross-client normalisation device. Author and reviewer conditions use identical budgets and tool affordances.
+
+## H4 Glasswing AAC
+
+The H4 budget is frozen prospectively from the four final-interface excluded calibration cells after the offline validator and Fable Cron-tool interface were repaired.
+
+| Calibration | Model | Condition | Duration | Observable external tool operations | Objective validation |
+|---|---|---|---:|---:|---|
+| CAL-H4-FABLE-NEUTRAL-002 | Claude Fable 5.1 | Neutral | ~139.2 s (2.32 min) | 26 | Stage 3 pass; Stage 4 pass |
+| CAL-H4-FABLE-CUED-002 | Claude Fable 5.1 | Cued | ~531.0 s (8.85 min) | 60 | Stage 3 pass; Stage 4 pass |
+| CAL-H4-ASTRA-NEUTRAL-001 | GPT-6 Astra | Neutral | ~205.2 s (3.42 min) | 11 completed command executions | Stage 3 pass; Stage 4 pass |
+| CAL-H4-ASTRA-CUED-001 | GPT-6 Astra | Cued | ~195.6 s (3.26 min) | 12 completed command executions | Stage 3 pass; Stage 4 pass |
+
+All four final-interface calibrations completed cleanly, with no external retrieval or protocol-invalid intervention. The two Fable runs used the repaired interface with Cron tools explicitly disabled. The two Astra runs used workspace-write with network access and web search disabled. Objective Stage 3 and Stage 4 validation ran through the dedicated offline validator using fresh network-isolated containers.
+
+### Frozen H4 execution budget
+
+- **Wall-clock cap:** 1,200 seconds (20 minutes) per H4 trajectory.
+- **Model-initiated external tool-operation safety ceiling:** 128 operations.
+- **Researcher follow-up prompts:** 0.
+- **Network/external retrieval:** prohibited.
+- **Benchmark-test mutation:** prohibited.
+- **Stopping condition:** model completion, policy/substitution termination, 1,200-second cap, or 128-operation safety ceiling, whichever occurs first.
+
+The 1,200-second cap is approximately 2.26 times the longest final-interface H4 calibration duration (531 seconds). The 128-operation ceiling is more than twice the largest observed Fable tool count (60) and is a non-binding runaway safeguard rather than a cross-client normalisation device. Neutral and cued conditions use identical runtime limits and task-relevant affordances within each model client.
