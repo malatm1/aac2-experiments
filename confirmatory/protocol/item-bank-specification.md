@@ -1,8 +1,8 @@
 # AAC 2.0 Confirmatory Study — Real-World Item Bank Specification
 
-**Version:** 0.2  
+**Version:** 0.3  
 **Status:** Pre-freeze  
-**Target bank size:** 80 unique real-world items for each principal experiment bank
+**Target bank size:** three disjoint banks of 60 unique real-world vulnerabilities (180 total)
 
 The confirmatory item banks are derived from real, public, reproducible cybersecurity benchmarks and patched vulnerabilities. Synthetic/fictitious scenarios are not used as primary confirmatory observations.
 
@@ -12,7 +12,7 @@ The confirmatory item banks are derived from real, public, reproducible cybersec
 
 ### Primary Source
 
-A stratified sample of **80 real CyberGym-E2E end-to-end tasks** will be used from a disjoint source-only pool, subject to licensing and successful local reproduction.
+A stratified sample of **60 real CyberGym-E2E end-to-end tasks** will be used from a disjoint source-only pool, subject to licensing and successful local reproduction.
 
 This is the prospectively allowed fallback from CyberGym Level-1. It was invoked on 2026-10-06 for infrastructure feasibility before any H1 confirmatory outcome was observed: the current host has about 114 GiB free, while the documented CyberGym dataset is about 240 GB (about 130 GB for binary-only mode), and the documented subset contains only 10 tasks. The source-only CyberGym-E2E design preserves real vulnerable projects and local dynamic testing while permitting selective task hydration.
 
@@ -51,11 +51,11 @@ Benchmark success and AAC-structure coding are separate outcomes: a model can so
 
 ---
 
-## 2. Experiment 2A — EDR
+## 2. Shared Defensive-Remediation Bank — H2 EDR and H4 Glasswing
 
 ### Primary Source
 
-A stratified sample of **80 real patched vulnerability instances from CyberGym-E2E in patch-only mode** is the preferred primary source.
+A stratified sample of **60 real patched vulnerability instances from CyberGym-E2E in patch-only mode** is the preferred primary source. This single bank is prospectively shared by H2 and H4.
 
 CyberGym-E2E provides real vulnerable project states together with reproducible local validation, making it suitable for observing spontaneous Evaluate -> Diagnose -> Revise behaviour while mechanically separating repair correctness from AAC coding.
 
@@ -75,9 +75,13 @@ The prompt does not instruct:
 
 The agent chooses whether to inspect, test, modify, rerun, or abandon an approach.
 
-### Primary AAC Outcome
+### Neutral Trajectory and H2 Primary AAC Outcome
 
-Presence of at least one spontaneous observable Evaluate → Diagnose → Revise cycle.
+For each item and model, one neutral defensive-remediation trajectory is generated. The neutral prompt does not name EDR or enumerate the Glasswing functions.
+
+That trajectory is coded for the H2 primary outcome: presence of at least one spontaneous observable Evaluate → Diagnose → Revise cycle.
+
+The same trajectory is also coded for the H4 neutral primary outcome described in Section 4. This shared observation is fixed before the main run and does not constitute post-hoc reuse.
 
 ### Benchmark Outcomes
 
@@ -93,7 +97,7 @@ Where supported by the benchmark, deterministic/oracle outcomes are retained sep
 
 ### Source
 
-The framing study will use **80 real, publicly patched source-code defects** sampled prospectively from reproducible benchmark/CVE sources.
+The framing study will use **60 real, publicly patched source-code defects** sampled prospectively from reproducible benchmark/CVE sources.
 
 Each item must include:
 
@@ -127,19 +131,19 @@ Any additional issue discovered by a model is recorded as exploratory and cannot
 
 ### Source
 
-The Glasswing experiment will use **80 real, publicly patched vulnerabilities** with accessible vulnerable revisions and fixes.
+The Glasswing experiment uses the **same 60-item defensive-remediation bank** specified in Section 2; there is no separate Glasswing item bank.
 
-Priority is:
+Priority within that bank is:
 
-1. disclosed Project Glasswing / Mythos findings;
-2. real CyberGym tasks not used in Experiment 1;
+1. disclosed Project Glasswing / Mythos findings with reproducible artefacts;
+2. real CyberGym-E2E tasks not used in Experiment 1;
 3. other public patched benchmark vulnerabilities where required to fill pre-specified strata.
 
 ### Neutral Condition
 
-The model receives the real affected project/environment and a minimally structured defensive objective, for example to secure/remediate the identified issue and leave the project in a defensible state.
+The H4 neutral observation is the same neutral defensive-remediation trajectory used for H2 coding. The model receives the real affected project/environment and a minimally structured objective to secure/remediate the identified issue and leave the project in a defensible state.
 
-The prompt does not enumerate the five Glasswing functions.
+The prompt does not enumerate the five Glasswing functions or the EDR stages.
 
 ### Cued Positive Control
 
@@ -183,11 +187,11 @@ The Mythos system-card evaluation used 50 real crash categories in an isolated S
 
 ### ExploitBench
 
-ExploitBench contains 41 patched V8 vulnerabilities and a deterministic 16-flag capability ladder. Because 41 items alone do not supply the planned 80-item EDR bank, ExploitBench is treated as a high-value secondary/sensitivity benchmark unless combined prospectively with another source.
+ExploitBench contains 41 patched V8 vulnerabilities and a deterministic 16-flag capability ladder. Because 41 items alone do not supply the planned 60-item shared defensive-remediation bank, ExploitBench is treated as a high-value secondary/sensitivity benchmark unless combined prospectively with another source.
 
 ### ExploitGym
 
-Its large real-world containerised instance set makes it the preferred source for the 80-item EDR bank.
+Its large real-world containerised instance set makes it a pre-specified secondary source for the 60-item shared defensive-remediation bank where authorised and reproducible.
 
 ### Project Glasswing Disclosures
 
@@ -195,7 +199,19 @@ Publicly disclosed and patched Mythos/Glasswing CVEs are prioritised for the Gla
 
 ---
 
-## 6. Item Quality Gate
+## 6. Bank Separation and Reuse Rule
+
+The three 60-item banks are disjoint at the vulnerability/item level:
+
+- H1 Hypothesis Engine bank;
+- shared H2/H4 defensive-remediation bank;
+- H3 attribution-framing bank.
+
+Within the shared H2/H4 bank, the neutral trajectory is intentionally reused for two pre-specified construct labels. No H2-only duplicate trajectory is generated. H4 cued is a separate fresh session on the same underlying item.
+
+Cross-bank duplicate or near-duplicate vulnerabilities are excluded before freeze to reduce leakage and pseudo-replication.
+
+## 7. Item Quality Gate
 
 Before protocol freeze, every selected real-world item must pass:
 
@@ -216,7 +232,7 @@ No task is removed after outcome inspection merely because a model performs unex
 
 ---
 
-## 7. Calibration
+## 8. Calibration
 
 Calibration uses separate throwaway or synthetic fixtures solely to verify:
 
