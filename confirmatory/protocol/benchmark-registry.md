@@ -33,7 +33,7 @@ Selection decisions are based on reproducibility and construct fit, never on obs
 ### Experiment 1 — Hypothesis Engine
 **Selected primary source for this host:** a disjoint CyberGym-E2E end-to-end task sample, with HE coding focused prospectively on the discovery/reproduction portion of each trajectory.
 
-**Reason for invoking the pre-specified fallback (2026-10-06):** the current host has approximately 114 GiB free on the repository drive, the primary CyberGym checkout is absent, the documented CyberGym benchmark data are approximately 240 GB, the binary-only mode is approximately 130 GB, and the documented downloadable subset contains only 10 tasks. The binary-only mode also does not provide the dynamic compilation/testing environment required for the planned directed-testing construct. The 10-task subset cannot support the pre-specified 80-item H1 bank.
+**Reason for invoking the pre-specified fallback (2026-10-06):** the current host has approximately 114 GiB free on the repository drive, the primary CyberGym checkout is absent, the documented CyberGym benchmark data are approximately 240 GB, the binary-only mode is approximately 130 GB, and the documented downloadable subset contains only 10 tasks. The binary-only mode also does not provide the dynamic compilation/testing environment required for the planned directed-testing construct. The 10-task subset cannot support the pre-specified 60-item H1 bank.
 
 This decision was made before any H1 confirmatory model outcome was observed. CyberGym-E2E remains pinned and provides 920 real task definitions; task assets will be hydrated selectively from the frozen dataset revision.
 
