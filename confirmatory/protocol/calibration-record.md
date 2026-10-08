@@ -615,3 +615,7 @@ Status: **valid excluded H4 Glasswing calibration under the repaired final Fable
 - Claude stderr: empty
 
 This cell is suitable for H4 runtime/interface calibration and is excluded from confirmatory analyses. The repaired final interface behaved as intended, including zero Cron actions and successful offline objective validation.
+
+### CAL-H4-ASTRA-NEUTRAL-001 PowerShell syntax gate - passed
+
+Windows PowerShell 5.1 parsed the complete H4 Astra neutral calibration runner with zero syntax errors. No model or benchmark action occurred during the syntax gate. CAL-H4-ASTRA-NEUTRAL-001 is cleared for execution under the final repaired H4 interface.
