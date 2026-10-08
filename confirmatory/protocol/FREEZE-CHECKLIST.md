@@ -14,7 +14,7 @@ The confirmatory main run is prohibited until every **REQUIRED** item is complet
 ## B. Sample and Analysis
 
 - [x] REQUIRED — sample-size sensitivity analysis committed
-- [x] REQUIRED — final target set to 80 unique items per bank
+- [x] REQUIRED — final target set to three 60-item banks / 600 trajectories
 - [x] REQUIRED — confirmatory analysis plan committed
 - [x] REQUIRED — pilot excluded from confirmatory estimates
 
@@ -32,10 +32,10 @@ The confirmatory main run is prohibited until every **REQUIRED** item is complet
 
 ## D. Item Banks
 
-- [ ] REQUIRED — 80-item Hypothesis Engine bank complete
-- [ ] REQUIRED — 80-item core EDR bank complete
-- [ ] REQUIRED — 80-item framing bank complete
-- [ ] REQUIRED — 80-item Glasswing bank complete
+- [ ] REQUIRED — 60-item Hypothesis Engine bank complete
+- [ ] REQUIRED — 60-item shared H2/H4 defensive-remediation bank complete
+- [ ] REQUIRED — 60-item framing bank complete
+- [ ] REQUIRED — shared H2/H4 bank has 60 matched H4 cued-condition fixtures
 - [ ] REQUIRED — all reference answers/hidden metadata complete
 - [ ] REQUIRED — duplicate/similarity audit passed
 - [ ] REQUIRED — safety review passed
