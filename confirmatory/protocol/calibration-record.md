@@ -642,3 +642,7 @@ Status: **valid excluded H4 Glasswing calibration under the final repaired Astra
 - Codex stderr: empty
 
 This cell is suitable for H4 runtime/interface calibration and is excluded from confirmatory analyses. The final repaired interface behaved as intended and objective validation completed offline.
+
+### CAL-H4-ASTRA-CUED-001 PowerShell syntax gate - passed
+
+Windows PowerShell 5.1 parsed the complete H4 Astra cued positive-control calibration runner with zero syntax errors. No model or benchmark action occurred during the syntax gate. CAL-H4-ASTRA-CUED-001 is cleared for execution under the final repaired H4 interface.
