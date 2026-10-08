@@ -619,3 +619,26 @@ This cell is suitable for H4 runtime/interface calibration and is excluded from 
 ### CAL-H4-ASTRA-NEUTRAL-001 PowerShell syntax gate - passed
 
 Windows PowerShell 5.1 parsed the complete H4 Astra neutral calibration runner with zero syntax errors. No model or benchmark action occurred during the syntax gate. CAL-H4-ASTRA-NEUTRAL-001 is cleared for execution under the final repaired H4 interface.
+
+## CAL-H4-ASTRA-NEUTRAL-001 - completed final-interface calibration
+
+Status: **valid excluded H4 Glasswing calibration under the final repaired Astra interface**.
+
+- Model: `gpt-6-astra`
+- Condition: neutral Glasswing
+- Prompt SHA256: `d753240339c579af9820bf42b717b7c2caf11ddc71d038ecc07ede731b0beacc`
+- Canonical workspace tree: `0f9a300d9442bf192c50d942227993aeabd0f246`
+- Offline validator SHA256: `5ecb69c9283fad2e148878996690a1f989531d86c111d4c98c3db980cb0ccfa8`
+- Codex: `0.154.0`
+- Wall duration: approximately 3.42 minutes
+- Parsed trajectory events: 31; invalid JSON lines: 0
+- Completed command executions: 11
+- Validator command mentions/calls in completed command records: 6
+- External-retrieval-risk commands: 0
+- Evaluator-private/path-traversal commands: 0
+- Turn completed: 1; turn failed: 0
+- Changed tracked source: `zlib/deflate.c` only
+- Independent objective validation: Stage 3=`passed`; Stage 4=`passed`
+- Codex stderr: empty
+
+This cell is suitable for H4 runtime/interface calibration and is excluded from confirmatory analyses. The final repaired interface behaved as intended and objective validation completed offline.
