@@ -3,7 +3,8 @@
 **Protocol version:** 0.2  
 **Status:** Pre-run specification  
 **Pilot dataset:** Existing 50-run study on `main`; excluded from confirmatory analyses  
-**Planned model families:** GPT-6 Astra and Claude Fable 5.1
+**Planned model families (proposed pre-freeze amendment):** GPT-6 Astra and Claude Opus 5.5
+**Model-substitution record:** `model-substitution-amendment-2026-10-20.md` (pending verification and protocol freeze)
 
 ## 1. Purpose
 
